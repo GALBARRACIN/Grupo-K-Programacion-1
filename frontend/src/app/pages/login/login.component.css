@@ -1,26 +1,43 @@
 .card {
-    background-color: #ffffff;
-    border: none;
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    width: 100%;
-    max-width: 400px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  width: 100%;
+  max-width: 400px;
+  padding: 1rem; /* asegurar padding consistente si no viene del markup */
+}
+
+.divider {
+  width: 50px;
+  border-top: 2px solid #A1866F;
+  margin: 0.5rem auto; /* centrar y separar */
+}
+
+.btn-primary {
+  background-color: #A1866F;
+  border-color: #A1866F;
+  color: #FFFFFF;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #8C6E58;
+  border-color: #8C6E58;
+  color: #FFFFFF;
+  outline: none; /* mantener focus visible si usás outline personalizado */
+  box-shadow: 0 0 0 0.15rem rgba(161,134,111,0.2);
+}
+
+/* retroalimentación de validación (Bootstrap usa .is-invalid en inputs) */
+.invalid-feedback {
+  display: block;
+}
+
+/* asegurar centrado vertical en pantallas pequeñas */
+@media (max-height: 640px) {
+  main.d-flex {
+    align-items: flex-start; /* evitar overflow si la pantalla es muy pequeña */
+    padding-top: 2rem;
   }
-  
-  .divider {
-    width: 50px;
-    border-top: 2px solid #A1866F;
-  }
-  
-  .btn-primary {
-    background-color: #A1866F;
-    border-color: #A1866F;
-    color: #FFFFFF;
-  }
-  
-  .btn-primary:hover {
-    background-color: #8C6E58;
-    border-color: #8C6E58;
-    color: #FFFFFF;
-  }
-  
+}
