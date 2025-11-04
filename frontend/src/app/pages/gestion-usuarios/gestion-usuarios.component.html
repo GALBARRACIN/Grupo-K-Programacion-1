@@ -1,0 +1,122 @@
+<!-- frontend/src/app/pages/gestion-usuarios/gestion-usuarios.component.html -->
+<div class="gu-shell">
+  <header class="gu-header">
+    <div class="gu-title">
+      <h2>Gestión de Usuarios</h2>
+      <p class="muted">Lista, filtra y edita usuarios del sistema</p>
+    </div>
+
+    <div class="gu-search">
+      <input type="text" class="gu-input" placeholder="Buscar por nombre" [(ngModel)]="q" (keyup.enter)="buscar()" />
+      <input type="text" class="gu-input" placeholder="Buscar por email" [(ngModel)]="emailFilter" (keyup.enter)="buscar()" />
+      <select class="gu-select" [(ngModel)]="estadoFilter">
+        <option value="">Todos los estados</option>
+        <option value="activo">activo</option>
+        <option value="bloqueado">bloqueado</option>
+      </select>
+      <div class="gu-actions">
+        <button class="gu-btn" (click)="buscar()">Buscar</button>
+        <button class="gu-btn ghost" (click)="limpiarFiltro()">Limpiar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="gu-content">
+    <aside class="gu-list">
+      <div class="card">
+        <table class="gu-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Teléfono</th>
+              <th>Email</th>
+              <th>Rol</th>
+              <th class="gu-actions-col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let u of usuarios" (click)="verDetalle(u)" [class.selected]="selectedUsuario?.id === u.id">
+              <td>{{ u.id }}</td>
+              <td class="ellipsis">{{ (u.nombre || '') + (u.apellido ? ' ' + u.apellido : '') }}</td>
+              <td>{{ u.telefono || '—' }}</td>
+              <td class="ellipsis">{{ u.email || '—' }}</td>
+              <td>{{ u.rol || '—' }}</td>
+              <td class="gu-actions-col">
+                <button class="gu-btn small" (click)="iniciarEdicion(u); $event.stopPropagation()">Editar</button>
+                <button class="gu-btn danger small" (click)="confirmarEliminar(u); $event.stopPropagation()">Eliminar</button>
+              </td>
+            </tr>
+            <tr *ngIf="usuarios.length === 0">
+              <td colspan="6" class="empty">No hay usuarios para mostrar</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="gu-pager" *ngIf="pages > 1">
+          <button class="page" [disabled]="page === 1" (click)="irPagina(page-1)">‹</button>
+          <button class="page" *ngFor="let _ of [].constructor(pages); let i = index" [class.active]="page === i+1" (click)="irPagina(i+1)">{{ i+1 }}</button>
+          <button class="page" [disabled]="page === pages" (click)="irPagina(page+1)">›</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="gu-detail">
+      <div class="card" *ngIf="selectedUsuario; else placeholder">
+        <div class="detail-head">
+          <div>
+            <h3>Usuario #{{ selectedUsuario.id }}</h3>
+            <div class="muted">{{ (selectedUsuario.nombre || '') + (selectedUsuario.apellido ? ' ' + selectedUsuario.apellido : '') }}</div>
+          </div>
+          <div class="detail-actions">
+            <button class="gu-btn ghost" (click)="selectedUsuario = null">Cerrar</button>
+            <button class="gu-btn" (click)="iniciarEdicion(selectedUsuario)">Editar</button>
+            <button class="gu-btn danger" (click)="confirmarEliminar(selectedUsuario)">Eliminar</button>
+          </div>
+        </div>
+
+        <div *ngIf="!editing">
+          <div class="row"><div class="label">Teléfono</div><div class="value">{{ selectedUsuario.telefono || '—' }}</div></div>
+          <div class="row"><div class="label">Email</div><div class="value">{{ selectedUsuario.email || '—' }}</div></div>
+          <div class="row"><div class="label">Dirección</div><div class="value">{{ selectedUsuario.direccion || '—' }}</div></div>
+          <div class="row"><div class="label">Rol</div><div class="value">{{ selectedUsuario.rol || '—' }}</div></div>
+        </div>
+
+        <div *ngIf="editing" class="edit-form">
+          <label class="label">Nombre</label>
+          <input class="gu-input" [(ngModel)]="editModel.nombre" />
+
+          <label class="label">Apellido</label>
+          <input class="gu-input" [(ngModel)]="editModel.apellido" />
+
+          <label class="label">Teléfono</label>
+          <input class="gu-input" [(ngModel)]="editModel.telefono" />
+
+          <label class="label">Email</label>
+          <input class="gu-input" [(ngModel)]="editModel.email" />
+
+          <label class="label">Dirección</label>
+          <input class="gu-input" [(ngModel)]="editModel.direccion" />
+
+          <label class="label">Rol</label>
+          <select class="gu-select" [(ngModel)]="editModel.rol">
+            <option value="admin">admin</option>
+            <option value="employee">empleado</option>
+            <option value="cliente">cliente</option>
+          </select>
+
+          <div class="edit-actions">
+            <button class="gu-btn" (click)="guardarEdicion()">Guardar</button>
+            <button class="gu-btn ghost" (click)="cancelarEdicion()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #placeholder>
+        <div class="card placeholder">
+          <div class="muted">Selecciona un usuario a la izquierda para ver o editar sus datos</div>
+        </div>
+      </ng-template>
+    </section>
+  </main>
+</div>

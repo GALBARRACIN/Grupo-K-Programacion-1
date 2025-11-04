@@ -1,0 +1,33 @@
+/* frontend/src/app/pages/gestion-clientes/gestion-clientes.component.css */
+:root{
+  --white: #ffffff;
+  --brown: #3e2b24;
+  --text-color: #000000;
+  --border: rgba(0,0,0,0.08);
+}
+
+.gce-shell { padding: 18px; font-family: Inter, Arial, sans-serif; color: var(--text-color); background: var(--white); }
+.gce-header { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:12px; }
+.gce-title h2 { margin:0; color:var(--text-color); }
+.muted { color:var(--text-color); opacity:0.8; }
+
+/* Search */
+.gce-search { display:flex; gap:8px; align-items:center; }
+.gce-input { padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--white); color:var(--text-color); }
+.gce-input::placeholder { color: rgba(0,0,0,0.5); }
+.gce-actions { display:flex; gap:8px; }
+.gce-btn { background:var(--brown); color:#fff; border-radius:8px; padding:6px 10px; border:none; font-weight:600; cursor:pointer; }
+.gce-btn.ghost { background:transparent; color:var(--brown); border:1px solid var(--border); }
+
+/* Table */
+.gce-table { width:100%; border-collapse:collapse; font-size:14px; margin-top:12px; }
+.gce-table thead th { text-align:left; padding:10px; font-weight:700; color:var(--text-color); border-bottom:1px solid var(--border); }
+.gce-table tbody td { padding:10px; border-bottom:1px solid rgba(0,0,0,0.04); color:var(--text-color); }
+
+/* Pager */
+.gce-pager { display:flex; justify-content:center; gap:8px; padding:10px 0; }
+.page { background:transparent; border:1px solid var(--border); padding:6px 8px; border-radius:8px; color:var(--text-color); }
+.page.active { background:var(--brown); color:#fff; border-color:var(--brown); }
+
+/* Empty state */
+.empty { text-align:center; padding:14px 0; color:var(--text-color); opacity:0.8; }

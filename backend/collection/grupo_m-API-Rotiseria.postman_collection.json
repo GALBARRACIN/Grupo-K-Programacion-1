@@ -1,0 +1,323 @@
+{
+  "info": {
+    "name": "API - Admin CRUD (Postman Collection, organized)",
+    "description": "Colección simple y ordenada por carpetas: Auth, Usuarios, Productos, Pedidos, Valoraciones. Variables: {{baseUrl}}, {{access_token}}, {{refresh_token}}, {{usuario_id}}, {{producto_id}}, {{pedido_id}}, {{valoracion_id}}.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "11111111-2222-3333-4444-555555555555"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000", "type": "string" },
+    { "key": "access_token", "value": "", "type": "string" },
+    { "key": "refresh_token", "value": "", "type": "string" },
+    { "key": "usuario_id", "value": "1", "type": "string" },
+    { "key": "producto_id", "value": "1", "type": "string" },
+    { "key": "pedido_id", "value": "1", "type": "string" },
+    { "key": "valoracion_id", "value": "1", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "description": "Registrar, iniciar sesión y refresh",
+      "item": [
+        {
+          "name": "Register (create admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Admin\",\n  \"apellido\": \"Demo\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\",\n  \"rol\": \"admin\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Login (sets tokens)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\"\n}" },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "try {",
+                  "  const res = pm.response.json();",
+                  "  if (res.access_token) pm.environment.set('access_token', res.access_token);",
+                  "  if (res.refresh_token) pm.environment.set('refresh_token', res.refresh_token);",
+                  "  if (res.usuario && res.usuario.id) pm.environment.set('usuario_id', String(res.usuario.id));",
+                  "  pm.test('Login returned access_token', () => pm.expect(res.access_token).to.be.a('string'));",
+                  "} catch (e) { pm.test('Response JSON parse', () => { throw e; }); }"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Refresh (use refresh_token header)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{refresh_token}}" }],
+            "url": { "raw": "{{baseUrl}}/auth/refresh", "host": ["{{baseUrl}}"], "path": ["auth", "refresh"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "try { const res = pm.response.json(); if (res.access_token) pm.environment.set('access_token', res.access_token); pm.test('Refresh returned access_token', () => pm.expect(res.access_token).to.be.a('string')); } catch (e) { pm.test('Response JSON parse', () => { throw e; }); }"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "description": "CRUD básico de usuarios (admin/empleado)",
+      "item": [
+        {
+          "name": "Listar usuarios (paginated)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{baseUrl}}/usuarios?page=1&per_page=10", "host": ["{{baseUrl}}"], "path": ["usuarios"], "query": [{ "key": "page", "value": "1" }, { "key": "per_page", "value": "10" }] }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener usuario (detalle)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{baseUrl}}/usuario/{{usuario_id}}", "host": ["{{baseUrl}}"], "path": ["usuario", "{{usuario_id}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"nombre\": \"AdminMod\",\n  \"telefono\": \"555-0000\"\n}" },
+            "url": { "raw": "{{baseUrl}}/usuario/{{usuario_id}}", "host": ["{{baseUrl}}"], "path": ["usuario", "{{usuario_id}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar lógico (bloquear)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{baseUrl}}/usuario/{{usuario_id}}", "host": ["{{baseUrl}}"], "path": ["usuario", "{{usuario_id}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar físico (hard=true) - admin only",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{baseUrl}}/usuario/{{usuario_id}}?hard=true", "host": ["{{baseUrl}}"], "path": ["usuario", "{{usuario_id}}"], "query": [{ "key": "hard", "value": "true" }] }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Productos",
+      "description": "CRUD básico de productos",
+      "item": [
+        {
+          "name": "Listar productos",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/productos?page=1&per_page=10", "host": ["{{baseUrl}}"], "path": ["productos"], "query": [{ "key": "page", "value": "1" }, { "key": "per_page", "value": "10" }] }
+          },
+          "response": []
+        },
+        {
+          "name": "Obtener producto (detalle)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{baseUrl}}/producto/{{producto_id}}", "host": ["{{baseUrl}}"], "path": ["producto", "{{producto_id}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear producto",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Producto Demo\",\n  \"descripcion\": \"Descripción demo\",\n  \"precio\": 9.99,\n  \"categoria\": \"general\",\n  \"cantidad\": 10\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/productos", "host": ["{{baseUrl}}"], "path": ["productos"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "try { const res = pm.response.json(); if (res.id) pm.environment.set('producto_id', String(res.id)); pm.test('Product created', () => pm.expect(pm.response.code).to.be.oneOf([200,201])); } catch(e){ pm.test('parse',()=>{throw e}) }"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Actualizar producto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{access_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"precio\": 12.5,\n  \"cantidad\": 20\n}" },
+            "url": { "raw": "{{baseUrl}}/producto/{{producto_id}}", "host": ["{{baseUrl}}"], "path": ["producto", "{{producto_id}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar lógico (inactivar producto)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{baseUrl}}/producto/{{producto_id}}", "host": ["{{baseUrl}}"], "path": ["producto", "{{producto_id}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar categorías",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/productos/categorias", "host": ["{{baseUrl}}"], "path": ["productos", "categorias"] }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Pedidos",
+      "description": "Operaciones básicas sobre pedidos",
+      "item": [
+        {
+          "name": "Listar pedidos",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{baseUrl}}/pedidos?page=1&per_page=10", "host": ["{{baseUrl}}"], "path": ["pedidos"], "query": [{ "key": "page", "value": "1" }, { "key": "per_page", "value": "10" }] }
+          },
+          "response": []
+        },
+        {
+          "name": "Crear pedido (simple)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario_id\": {{usuario_id}},\n  \"cliente_nombre\": \"Cliente Demo\",\n  \"direccion\": \"Calle Demo 123\",\n  \"telefono\": \"555-1111\",\n  \"notas\": \"Pedido de prueba\",\n  \"total\": 19.98\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/pedidos", "host": ["{{baseUrl}}"], "path": ["pedidos"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "try { const res = pm.response.json(); if (res && res.id) pm.environment.set('pedido_id', String(res.id)); pm.test('Pedido created', () => pm.expect(pm.response.code).to.be.oneOf([200,201])); } catch(e){ pm.test('parse',()=>{throw e}) }"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Obtener pedido",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{baseUrl}}/pedido/{{pedido_id}}", "host": ["{{baseUrl}}"], "path": ["pedido", "{{pedido_id}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Actualizar pedido",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"estado\": \"procesando\",\n  \"notas\": \"Actualizado por admin\"\n}" },
+            "url": { "raw": "{{baseUrl}}/pedido/{{pedido_id}}", "host": ["{{baseUrl}}"], "path": ["pedido", "{{pedido_id}}"] }
+          },
+          "response": []
+        },
+        {
+          "name": "Eliminar pedido",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "url": { "raw": "{{baseUrl}}/pedido/{{pedido_id}}", "host": ["{{baseUrl}}"], "path": ["pedido", "{{pedido_id}}"] }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Valoraciones",
+      "description": "Crear y listar valoraciones",
+      "item": [
+        {
+          "name": "Crear valoración",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{access_token}}" }],
+            "body": { "mode": "raw", "raw": "{\n  \"producto_id\": {{producto_id}},\n  \"puntuacion\": 5,\n  \"comentario\": \"Excelente\"\n}" },
+            "url": { "raw": "{{baseUrl}}/valoraciones", "host": ["{{baseUrl}}"], "path": ["valoraciones"] }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "try { const res = pm.response.json(); if (res && res.id) pm.environment.set('valoracion_id', String(res.id)); pm.test('Valoracion created', () => pm.expect(pm.response.code).to.be.oneOf([200,201])); } catch(e){ pm.test('parse',()=>{throw e}) }"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Listar valoraciones por producto",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/valoraciones?producto_id={{producto_id}}", "host": ["{{baseUrl}}"], "path": ["valoraciones"], "query": [{ "key": "producto_id", "value": "{{producto_id}}" }] }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {}
+}

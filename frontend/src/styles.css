@@ -1,0 +1,61 @@
+/* global styles: fondo beige claro y tipografías */
+:root{
+  --bg-beige: #E9DCC9;
+  --accent-brown: #A1866F;
+  --text-black: #000000;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-beige);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-black);
+}
+
+/* contenedor principal para que todas las páginas respeten el fondo */
+.app-container {
+  min-height: 100vh;
+  background-color: var(--bg-beige);
+  display: flex;
+  flex-direction: column;
+}
+
+/* botones/links de selección (separador marrón) */
+.nav-separator {
+  border-bottom: 2px solid var(--accent-brown);
+}
+
+/* formularios: borde marrón cálido */
+.form-box {
+  border: 1px solid var(--accent-brown);
+  border-radius: 6px;
+  padding: 16px;
+  background: rgba(255,255,255,0.6);
+}
+
+/* utilidad para centrar contenido principal */
+.container-centered {
+  max-width: 1024px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  padding: 16px;
+}
+
+/* header estilos adicionales */
+.app-header {
+  background: transparent;
+  color: var(--text-black);
+  text-align: center;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--accent-brown);
+}
+
+/* pequeñas mejoras visuales para dropdown, botones */
+.header-user-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-black);
+}

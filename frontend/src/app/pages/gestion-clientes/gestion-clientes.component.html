@@ -1,0 +1,87 @@
+<!-- frontend/src/app/pages/gestion-clientes/gestion-clientes.component.html -->
+<div class="gce-shell">
+  <header class="gce-header">
+    <div class="gce-title">
+      <h2>Gestión de Clientes</h2>
+      <div class="muted">Listado únicamente de usuarios con rol <strong>cliente</strong></div>
+    </div>
+
+    <div class="gce-search" role="search" aria-label="Buscar clientes">
+      <input
+        type="text"
+        class="gce-input"
+        placeholder="Buscar por nombre"
+        [(ngModel)]="q"
+        (keyup.enter)="buscar()"
+        aria-label="Buscar por nombre"
+      />
+      <input
+        type="text"
+        class="gce-input"
+        placeholder="Buscar por email"
+        [(ngModel)]="emailFilter"
+        (keyup.enter)="buscar()"
+        aria-label="Buscar por correo electrónico"
+      />
+      <div class="gce-actions" role="group" aria-label="Acciones de búsqueda">
+        <button class="gce-btn" (click)="buscar()" aria-label="Buscar">Buscar</button>
+        <button class="gce-btn ghost" (click)="limpiarFiltro()" aria-label="Limpiar filtros">Limpiar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="gce-content" aria-live="polite">
+    <div class="card">
+      <div *ngIf="cargando" class="loading">Cargando clientes…</div>
+
+      <div *ngIf="errorMsg && !cargando" class="error">
+        <strong>Error:</strong> {{ errorMsg }}
+      </div>
+
+      <table *ngIf="!cargando && !errorMsg" class="gce-table" aria-describedby="tabla-clientes-desc">
+        <caption id="tabla-clientes-desc" class="visually-hidden">Lista de clientes</caption>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Nombre completo</th>
+            <th scope="col">Dirección</th>
+            <th scope="col">Teléfono</th>
+            <th scope="col">Email</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let c of clientes">
+            <td>{{ c.id }}</td>
+            <td>{{ (c.nombre || '') + (c.apellido ? ' ' + c.apellido : '') }}</td>
+            <td>{{ c.direccion || '—' }}</td>
+            <td>{{ c.telefono || '—' }}</td>
+            <td>{{ c.email || '—' }}</td>
+          </tr>
+
+          <tr *ngIf="!clientes || clientes.length === 0">
+            <td colspan="5" class="empty">No hay clientes para mostrar</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div *ngIf="!cargando && pages > 1" class="gce-pager" role="navigation" aria-label="Paginación">
+        <button class="page" [disabled]="page === 1" (click)="irPagina(page-1)" aria-label="Página anterior">‹</button>
+        <button
+          class="page"
+          *ngFor="let _ of [].constructor(pages); let i = index"
+          [class.active]="page === i+1"
+          (click)="irPagina(i+1)"
+          [attr.aria-current]="page === i+1 ? 'page' : null"
+        >
+          {{ i+1 }}
+        </button>
+        <button class="page" [disabled]="page === pages" (click)="irPagina(page+1)" aria-label="Página siguiente">›</button>
+      </div>
+
+      <div class="meta" *ngIf="!cargando && !errorMsg">
+        Mostrando {{ clientes.length }} cliente{{ clientes.length === 1 ? '' : 's' }}.
+      </div>
+    </div>
+  </main>
+</div>

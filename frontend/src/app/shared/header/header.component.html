@@ -1,0 +1,96 @@
+<header class="app-header" role="banner">
+  <!-- Top row: user area on right, brand centered -->
+  <div class="header-top container-centered">
+    <div class="header-left-spacer" aria-hidden="true"></div>
+
+    <div class="header-brand">
+      <a routerLink="/inicio" class="brand-link" aria-label="Inicio Rotiseria La Sabrosa">
+        <img src="/assets/img/logo.png" alt="Logo Rotiseria La Sabrosa" class="brand-logo" />
+        <div class="brand-text">
+          <h1 class="brand-title">Rotiseria La Sabrosa</h1>
+          <small class="brand-sub">Sabores que vuelven</small>
+        </div>
+      </a>
+    </div>
+
+    <div class="header-user">
+      <ng-container *ngIf="!isLoggedIn">
+        <a class="auth-btn" routerLink="/login">Iniciar sesión</a>
+      </ng-container>
+
+      <ng-container *ngIf="isLoggedIn">
+        <div class="user-info" aria-live="polite">
+          <div class="user-name">{{ usuario?.nombre || usuario?.email || 'Usuario' }}</div>
+          <div class="user-role">{{ rol }}</div>
+        </div>
+        <button class="logout-btn" (click)="onLogout()">Cerrar sesión</button>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- Nav row: always visible; collapsible behavior preserved for mobile -->
+  <nav class="app-nav container-centered" role="navigation" aria-label="Main navigation">
+    <!-- Toggler stays for accessibility on small screens -->
+    <button
+      class="nav-toggler"
+      type="button"
+      [attr.aria-expanded]="toggleMobile"
+      aria-controls="mainNav"
+      (click)="toggleMobile = !toggleMobile"
+    >
+      ☰
+    </button>
+
+    <div id="mainNav" class="nav-collapse" [class.show]="toggleMobile">
+      <ul class="nav-list" role="menubar">
+        <!-- Order of buttons for CLIENT view: Menu, Mis pedidos (calificaciones), Estado de pedido, Carrito -->
+        <li class="nav-item" role="none">
+          <a routerLink="/menu-cliente" routerLinkActive="active" class="nav-link" role="menuitem">Menú</a>
+        </li>
+
+        <li class="nav-item" role="none" *ngIf="isLoggedIn && !isEmployee && !isAdmin">
+          <a routerLink="/calificacion" routerLinkActive="active" class="nav-link" role="menuitem">Mis Pedidos</a>
+        </li>
+
+        <li class="nav-item" role="none" *ngIf="isLoggedIn && !isEmployee && !isAdmin">
+          <a routerLink="/estado-pedido" routerLinkActive="active" class="nav-link" role="menuitem">Estado del pedido</a>
+        </li>
+
+        <li class="nav-item" role="none" *ngIf="isLoggedIn && !isEmployee && !isAdmin">
+          <a routerLink="/carrito" routerLinkActive="active" class="nav-link" role="menuitem">Carrito</a>
+        </li>
+
+        <!-- Employee links -->
+        <li class="nav-item" role="none" *ngIf="isEmployee && !isAdmin">
+          <a routerLink="/dashboard-pedidos" routerLinkActive="active" class="nav-link" role="menuitem">Panel de pedidos</a>
+        </li>
+        <li class="nav-item" role="none" *ngIf="isEmployee && !isAdmin">
+          <a routerLink="/cargar-pedido" routerLinkActive="active" class="nav-link" role="menuitem">Cargar pedidos</a>
+        </li>
+        <li class="nav-item" role="none" *ngIf="isEmployee && !isAdmin">
+          <a routerLink="/stock" routerLinkActive="active" class="nav-link" role="menuitem">Stock</a>
+        </li>
+        <li class="nav-item" role="none" *ngIf="isEmployee && !isAdmin">
+          <a routerLink="/clientes" routerLinkActive="active" class="nav-link" role="menuitem">Gestión Clientes</a>
+        </li>
+
+        <!-- Admin links -->
+        <li class="nav-item" role="none" *ngIf="isAdmin">
+          <a routerLink="/menu" routerLinkActive="active" class="nav-link" role="menuitem">Gestión de Menú</a>
+        </li>
+        <li class="nav-item" role="none" *ngIf="isAdmin">
+          <a routerLink="/historial" routerLinkActive="active" class="nav-link" role="menuitem">Historial Pedidos</a>
+        </li>
+        <li class="nav-item" role="none" *ngIf="isAdmin">
+          <a routerLink="/gestion-usuarios" routerLinkActive="active" class="nav-link" role="menuitem">Gestión Usuarios</a>
+        </li>
+        <li class="nav-item" role="none" *ngIf="isAdmin">
+          <a routerLink="/promociones" routerLinkActive="active" class="nav-link" role="menuitem">Editor Promociones</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Extra beige spacer under the brown separator to separate header from pages -->
+  <div class="header-beige-spacer" aria-hidden="true"></div>
+</header>

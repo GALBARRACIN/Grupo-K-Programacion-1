@@ -1,0 +1,130 @@
+<div class="hp-shell">
+  <header class="hp-header">
+    <div class="hp-title">
+      <h2>Historial de Pedidos</h2>
+      <p class="hp-sub">Listado y gestión</p>
+    </div>
+
+    <div class="hp-search">
+      <input type="text" class="hp-input" placeholder="Buscar cliente, dirección o nota" [(ngModel)]="q" (keyup.enter)="buscar()" />
+      <div class="hp-search-actions">
+        <button class="hp-btn primary" (click)="buscar()">Buscar</button>
+        <button class="hp-btn ghost" (click)="limpiarBusqueda()">Limpiar</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hp-content">
+    <aside class="hp-list">
+      <div *ngIf="errorMsg" class="hp-error">{{ errorMsg }}</div>
+
+      <div class="hp-card hp-card--list">
+        <table class="hp-table">
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Cliente</th>
+              <th class="hp-right">Total</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of pedidos" (click)="verDetalle(p)" [class.selected]="selectedPedido?.id === p.id">
+              <td>#{{ p.numero ?? p.id }}</td>
+              <td class="hp-ellipsis">{{ p.cliente || '—' }}</td>
+              <td class="hp-right">{{ p.total | currency:'ARS':'symbol':'1.0-0' }}</td>
+              <td><span class="hp-badge" [ngClass]="{
+                'b-p': p.estado === 'pendiente',
+                'b-prep': p.estado === 'en_preparacion',
+                'b-ready': p.estado === 'listo',
+                'b-del': p.estado === 'entregado',
+              }">{{ p.estado || 'pendiente' }}</span></td>
+            </tr>
+
+            <tr *ngIf="pedidos.length === 0">
+              <td colspan="4" class="hp-empty">No hay pedidos para mostrar</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="hp-pager" *ngIf="pages > 1">
+          <button class="hp-page" [disabled]="page === 1" (click)="irPagina(page-1)">‹</button>
+          <button class="hp-page" *ngFor="let _ of [].constructor(pages); let i = index" [class.active]="page === (i+1)" (click)="irPagina(i+1)">{{ i+1 }}</button>
+          <button class="hp-page" [disabled]="page === pages" (click)="irPagina(page+1)">›</button>
+        </div>
+      </div>
+    </aside>
+
+    <article class="hp-detail" *ngIf="selectedPedido; else placeholder">
+      <div class="hp-card hp-card--detail">
+        <div class="hp-detail-head">
+          <div>
+            <h3>Pedido #{{ selectedPedido.id }}</h3>
+            <div class="muted">{{ selectedPedido.cliente || 'Cliente no disponible' }}</div>
+          </div>
+
+          <div class="hp-detail-actions">
+            <button class="hp-btn ghost" (click)="selectedPedido = null">Cerrar</button>
+            <button class="hp-btn" (click)="iniciarEdicion(selectedPedido)">Editar</button>
+            <button class="hp-btn danger" (click)="confirmarEliminar(selectedPedido)">Eliminar</button>
+          </div>
+        </div>
+
+        <div *ngIf="!editing" class="hp-detail-body">
+          <div class="hp-row">
+            <div class="label">Fecha</div>
+            <div class="value">{{ selectedPedido.fecha | date:'yyyy-MM-dd HH:mm' }}</div>
+          </div>
+
+          <div class="hp-row">
+            <div class="label">Total</div>
+            <div class="value">{{ selectedPedido.total | currency:'ARS':'symbol':'1.0-0' }}</div>
+          </div>
+
+          <div class="hp-row">
+            <div class="label">Estado</div>
+            <div class="value">{{ selectedPedido.estado }}</div>
+          </div>
+
+          <div class="hp-row">
+            <div class="label">Dirección</div>
+            <div class="value hp-ellipsis">{{ selectedPedido.direccion || '—' }}</div>
+          </div>
+
+          <h4 class="section-title">Items</h4>
+          <ul class="hp-items">
+            <li *ngFor="let it of selectedPedido.items">
+              <span class="it-name">{{ it.nombre }}</span>
+              <span class="it-qty">x{{ it.cantidad }}</span>
+              <span class="it-price">{{ it.precio | currency:'ARS':'symbol':'1.0-0' }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div *ngIf="editing" class="hp-detail-edit">
+          <label class="label">Estado</label>
+          <select class="hp-select" [(ngModel)]="editModel.estado">
+            <option value="pendiente">Pendiente</option>
+            <option value="en_preparacion">En preparacion</option>
+            <option value="listo">Listo</option>
+            <option value="entregado">Entregado</option>
+          </select>
+
+          <label class="label">Dirección</label>
+          <input class="hp-input" [(ngModel)]="editModel.direccion" />
+
+          <div class="edit-actions">
+            <button class="hp-btn primary" (click)="guardarEdicion()">Guardar</button>
+            <button class="hp-btn ghost" (click)="cancelarEdicion()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <ng-template #placeholder>
+      <div class="hp-card hp-card--placeholder">
+        <div class="muted">Selecciona un pedido a la izquierda para ver su detalle</div>
+      </div>
+    </ng-template>
+  </section>
+</div>

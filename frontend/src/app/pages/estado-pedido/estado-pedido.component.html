@@ -1,0 +1,142 @@
+<!-- frontend/src/app/pages/estado-pedido/estado-pedido.component.html -->
+<div class="ep-root">
+  <div class="ep-container">
+    <div class="ep-header">
+      <h3>Estado de Pedidos</h3>
+      <div class="ep-controls">
+        <a routerLink="/menu-cliente" class="ep-btn ep-btn-outline">Menú</a>
+        <button class="ep-btn ep-btn-primary" (click)="cargarSegunRol()">Refrescar</button>
+      </div>
+    </div>
+
+    <div *ngIf="cargando" class="ep-loading">
+      <div class="spinner-border" role="status"><span class="visually-hidden">Cargando...</span></div>
+    </div>
+
+    <div *ngIf="errorMsg" class="ep-error">{{ errorMsg }}</div>
+
+    <!-- Cliente: cada pedido con una sola imagen grande centrada según estado -->
+    <div *ngIf="role !== 'employee' && role !== 'admin'">
+      <div *ngIf="pedidos.length === 0" class="ep-empty">No hay pedidos para mostrar</div>
+
+      <div *ngFor="let p of pedidos" class="ep-card">
+        <div class="ep-card-body">
+          <div class="ep-meta">
+            <div class="ep-meta-left">
+              <strong>Pedido #{{ p.id }}</strong>
+              <div class="ep-small">Fecha: {{ p.fecha }}</div>
+            </div>
+            <div class="ep-meta-right">
+              <div class="ep-small">Total: {{ formatCurrency(p.total ?? 0) }}</div>
+              <div class="ep-badge" [ngClass]="badgeClassForEstado(p.estado)">{{ p.estado }}</div>
+            </div>
+          </div>
+
+          <div class="ep-state-visual">
+            <img
+              *ngIf="estadoIndex(p.estado) === 0"
+              src="/assets/img/pendiente.png"
+              alt="Pendiente"
+              class="ep-state-img"
+            />
+            <img
+              *ngIf="estadoIndex(p.estado) === 1"
+              src="/assets/img/preparacion.png"
+              alt="En preparación"
+              class="ep-state-img"
+            />
+            <img
+              *ngIf="estadoIndex(p.estado) === 2"
+              src="/assets/img/listo.png"
+              alt="Listo"
+              class="ep-state-img"
+            />
+            <img
+              *ngIf="estadoIndex(p.estado) === 3"
+              src="/assets/img/entregado.png"
+              alt="Entregado"
+              class="ep-state-img"
+            />
+          </div>
+
+          <div class="ep-items">
+            <h6>Items</h6>
+            <div *ngIf="!p.items || p.items.length === 0" class="ep-muted">Sin items</div>
+            <div *ngFor="let it of p.items" class="ep-item-row">
+              <div class="ep-item-name">{{ it.nombre || ('Producto ' + it.producto_id) }}</div>
+              <div class="ep-item-meta">
+                <span class="ep-muted">x{{ it.cantidad }}</span>
+                <span class="ep-muted"> | </span>
+                <span class="ep-muted">{{ formatCurrency(it.precio_unitario ?? 0) }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ep-footer">
+            <a class="ep-btn ep-btn-primary" [routerLink]="['/calificacion']" [queryParams]="{ nueva: p.id }">Calificar pedido</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employee / Admin: listado minimalista con la misma visual por estado -->
+    <div *ngIf="role === 'employee' || role === 'admin'">
+      <div *ngIf="pedidos.length === 0" class="ep-empty">No hay pedidos para mostrar</div>
+
+      <div class="ep-list">
+        <div *ngFor="let p of pedidos" class="ep-list-item">
+          <div class="ep-list-left">
+            <div class="ep-list-id">Pedido #{{ p.id }}</div>
+            <div class="ep-small ep-muted">Fecha: {{ p.fecha }}</div>
+          </div>
+
+          <div class="ep-list-center">
+            <img
+              *ngIf="estadoIndex(p.estado) === 0"
+              src="/assets/img/pendiente.png"
+              alt="Pendiente"
+              class="ep-list-img"
+            />
+            <img
+              *ngIf="estadoIndex(p.estado) === 1"
+              src="/assets/img/preparacion.png"
+              alt="En preparación"
+              class="ep-list-img"
+            />
+            <img
+              *ngIf="estadoIndex(p.estado) === 2"
+              src="/assets/img/listo.png"
+              alt="Listo"
+              class="ep-list-img"
+            />
+            <img
+              *ngIf="estadoIndex(p.estado) === 3"
+              src="/assets/img/entregado.png"
+              alt="Entregado"
+              class="ep-list-img"
+            />
+          </div>
+
+          <div class="ep-list-right">
+            <div class="ep-badge" [ngClass]="badgeClassForEstado(p.estado)">{{ p.estado }}</div>
+            <div class="ep-list-actions">
+              <button class="ep-small-btn" (click)="cambiarEstado(p.id!, 'preparacion')">preparacion</button>
+              <button class="ep-small-btn" (click)="cambiarEstado(p.id!, 'listo')">listo</button>
+              <button class="ep-small-btn" (click)="cambiarEstado(p.id!, 'entregado')">entregado</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <nav aria-label="Paginación" class="ep-pagination">
+        <ul>
+          <li><button (click)="cargarSegunRol(page - 1)" [disabled]="page === 1">Anterior</button></li>
+          <li *ngFor="let n of [].constructor(pages); let i = index">
+            <button (click)="cargarSegunRol(i + 1)" [class.active]="i + 1 === page">{{ i + 1 }}</button>
+          </li>
+          <li><button (click)="cargarSegunRol(page + 1)" [disabled]="page === pages || pages === 0">Siguiente</button></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>

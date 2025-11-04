@@ -1,0 +1,305 @@
+/* frontend/src/app/pages/estado-pedido/estado-pedido.component.css */
+/* Estilos locales minimalistas y elegantes para Estado de Pedidos
+   Usa variables globales definidas en styles.css: --bg-beige, --accent-brown, --text-black
+*/
+
+:host {
+  display: block;
+  padding: 1.25rem 0;
+  background: transparent;
+  color: var(--text-black);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Contenedor principal */
+.ep-root {
+  display: flex;
+  justify-content: center;
+}
+.ep-container {
+  width: 100%;
+  max-width: 920px;
+  padding: 0 1rem;
+}
+
+/* Header */
+.ep-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.ep-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-black);
+}
+.ep-controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+/* Botones estilo coherente */
+.ep-btn {
+  padding: 0.38rem 0.75rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(0,0,0,0.06);
+  background: transparent;
+  color: var(--text-black);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+}
+.ep-btn:focus { outline: 3px solid rgba(161,134,111,0.12); outline-offset: 2px; }
+
+/* Outline variant */
+.ep-btn-outline {
+  border-color: rgba(0,0,0,0.08);
+  background: transparent;
+}
+
+/* Primary variant: marrón */
+.ep-btn-primary {
+  background: var(--accent-brown);
+  color: #fff;
+  border: none;
+}
+
+/* Loading / error / empty states */
+.ep-loading {
+  text-align: center;
+  margin: 1rem 0;
+}
+.ep-error {
+  color: #8a2424;
+  background: #fff3f3;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+}
+.ep-empty {
+  color: #6b6b6b;
+  background: #fff;
+  padding: 0.9rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+}
+
+/* Tarjeta cliente (minimalista) */
+.ep-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.06);
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+.ep-card-body {
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Meta información */
+.ep-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.ep-meta-left strong { font-size: 1rem; color: var(--text-black); }
+.ep-small { font-size: 0.85rem; color: #6b6b6b; }
+.ep-meta-right { text-align: right; }
+
+/* Badges — versión ampliada y más visible */
+.ep-badge {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;        /* más espacio horizontal y vertical */
+  border-radius: 999px;
+  font-weight: 800;             /* más contundente */
+  font-size: 0.98rem;           /* aumentado (casi 1rem) */
+  letter-spacing: 0.2px;
+  margin-top: 6px;
+  text-transform: capitalize;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06); /* sutil elevación */
+}
+
+/* Clases de estado (colores suaves, discretos) */
+.estado-pendiente {
+  background: rgba(0,0,0,0.07);
+  color: var(--text-black);
+}
+.estado-preparacion {
+  background: rgba(161,134,111,0.14);
+  color: var(--accent-brown);
+}
+.estado-listo {
+  background: rgba(255,215,0,0.16);
+  color: #b36a00;
+}
+.estado-entregado {
+  background: rgba(92,70,53,0.16);
+  color: rgba(92,70,53,0.98);
+}
+
+/* Visual del estado: imagen grande y centrada */
+.ep-state-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.6rem 0;
+}
+.ep-state-img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.98;
+  filter: none;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.9);
+  padding: 8px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+}
+
+/* Items dentro de la tarjeta */
+.ep-items h6 { margin: 0 0 0.35rem 0; font-size: 0.95rem; }
+.ep-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0;
+  border-top: 1px solid rgba(0,0,0,0.03);
+}
+.ep-item-name { font-weight: 600; color: var(--text-black); }
+.ep-item-meta { font-size: 0.85rem; color: #6b6b6b; }
+
+/* Pie de tarjeta: botón Calificar (mismo estilo que Refrescar) */
+.ep-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.ep-link {
+  text-decoration: none;
+  color: var(--accent-brown);
+  font-weight: 700;
+}
+.ep-link.ep-btn-primary {
+  background: var(--accent-brown);
+  color: #fff;
+  border: none;
+}
+
+/* Listado para employee/admin */
+.ep-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.ep-list-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0.75rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+.ep-list-left { flex: 1; }
+.ep-list-center { width: 120px; display: flex; justify-content: center; align-items: center; }
+.ep-list-img { width: 64px; height: 64px; object-fit: contain; }
+.ep-list-right { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+
+/* Botones de control pequeños */
+.ep-small-btn {
+  padding: 0.28rem 0.5rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.08);
+  background: transparent;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+/* Paginación */
+.ep-pagination ul {
+  display: flex;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0 0;
+}
+.ep-pagination button {
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.06);
+  background: transparent;
+  cursor: pointer;
+}
+.ep-pagination button.active {
+  background: var(--accent-brown);
+  color: #fff;
+  border: none;
+}
+
+/* Footer links */
+.ep-footer-links {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+}
+.ep-footer-links a {
+  text-decoration: none;
+  color: var(--text-black);
+}
+
+/* Quitar subrayado de enlaces y botones en esta página */
+.ep-btn,
+.ep-btn:link,
+.ep-btn:visited,
+.ep-link,
+.ep-link:link,
+.ep-link:visited {
+  text-decoration: none;
+}
+
+/* Asegurar cursor y accesibilidad */
+.ep-btn,
+.ep-link {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Variante para forzar sin subrayado si hay reglas globales conflictivas */
+.ep-btn.no-underline,
+.ep-link.no-underline,
+.ep-btn.no-underline:link,
+.ep-link.no-underline:link {
+  text-decoration: none !important;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+  .ep-state-img { width: 96px; height: 96px; }
+  .ep-list-center { width: 80px; }
+  .ep-list-img { width: 48px; height: 48px; }
+  .ep-meta { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .ep-meta-right { text-align: left; width: 100%; }
+}
+
+/* Ajustes para pantallas muy pequeñas: badge responde */
+@media (max-width: 420px) {
+  .ep-badge {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.9rem;
+  }
+}
