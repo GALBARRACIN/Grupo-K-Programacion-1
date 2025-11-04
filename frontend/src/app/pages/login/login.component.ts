@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { finalize } from 'rxjs/operators';
 
 @Component({
   standalone: true,
@@ -16,20 +17,27 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: ['./login.component.css']
 })
 export class LoginComponent {
-  form!: FormGroup;
+  form: FormGroup;
   loading = false;
   error = '';
+
+  private returnUrl = '/menu-cliente';
 
   constructor(
     private fb: FormBuilder,
     private auth: AuthService,
-    private router: Router
+    private router: Router,
+    private route: ActivatedRoute
   ) {
-    // Inicializar el FormGroup dentro del constructor, luego de la inyección
     this.form = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(4)]]
     });
+
+    const qReturn = this.route.snapshot.queryParamMap.get('returnUrl');
+    if (qReturn) {
+      this.returnUrl = qReturn;
+    }
   }
 
   get f() {
@@ -45,14 +53,16 @@ export class LoginComponent {
     }
 
     this.loading = true;
-    this.auth.login(this.form.value).subscribe({
+
+    this.auth.login(this.form.value).pipe(
+      finalize(() => this.loading = false)
+    ).subscribe({
       next: () => {
-        this.loading = false;
-        this.router.navigate(['/menu-cliente']);
+        this.router.navigateByUrl(this.returnUrl);
       },
       error: (err) => {
-        this.loading = false;
-        this.error = err?.error?.message ?? 'Credenciales inválidas';
+        const msg = err?.error?.message ?? err?.message ?? 'Credenciales inválidas';
+        this.error = msg;
       }
     });
   }

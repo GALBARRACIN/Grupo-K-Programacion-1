@@ -1,58 +1,102 @@
-<main>
-    <div class="card p-4">
-      <h2 class="text-center mb-4">Crear cuenta</h2>
-      <form>
-        <div class="mb-3">
-          <label for="fullname" class="form-label">Nombre completo</label>
-          <input
-            type="text"
-            id="fullname"
-            name="fullname"
-            class="form-control"
-            placeholder="Tu nombre completo"
-            required
-          />
+<main class="registro-wrapper">
+  <div class="card registro-card">
+    <h2 class="text-center mb-3">Crear cuenta</h2>
+    <div class="divider mx-auto mb-3" aria-hidden="true"></div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="mb-3">
+        <label for="fullname" class="form-label">Nombre completo</label>
+        <input
+          id="fullname"
+          type="text"
+          class="form-control"
+          formControlName="fullname"
+          placeholder="Tu nombre completo"
+          [class.is-invalid]="f['fullname'].touched && f['fullname'].invalid"
+        />
+        <div *ngIf="f['fullname'].touched && f['fullname'].invalid" class="invalid-feedback">
+          <div *ngIf="f['fullname'].errors?.['required']">El nombre es obligatorio</div>
+          <div *ngIf="f['fullname'].errors?.['maxlength']">Nombre demasiado largo</div>
         </div>
-        <div class="mb-3">
-          <label for="email" class="form-label">Correo electrónico</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            class="form-control"
-            placeholder="usuario@ejemplo.com"
-            required
-          />
+        <div *ngIf="fieldErrors['fullname']" class="invalid-feedback">
+          {{ fieldErrors['fullname'] }}
         </div>
-        <div class="mb-3">
-          <label for="password" class="form-label">Contraseña</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            class="form-control"
-            placeholder="••••••••"
-            required
-          />
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Correo electrónico</label>
+        <input
+          id="email"
+          type="email"
+          class="form-control"
+          formControlName="email"
+          placeholder="usuario@ejemplo.com"
+          [class.is-invalid]="(f['email'].touched && f['email'].invalid) || fieldErrors['email']"
+        />
+        <div *ngIf="f['email'].touched && f['email'].invalid" class="invalid-feedback">
+          <div *ngIf="f['email'].errors?.['required']">El email es obligatorio</div>
+          <div *ngIf="f['email'].errors?.['email']">Formato de email inválido</div>
         </div>
-        <div class="mb-4">
-          <label for="confirm-password" class="form-label">Confirmar contraseña</label>
-          <input
-            type="password"
-            id="confirm-password"
-            name="confirm_password"
-            class="form-control"
-            placeholder="••••••••"
-            required
-          />
+        <div *ngIf="fieldErrors['email']" class="invalid-feedback">
+          {{ fieldErrors['email'] }}
         </div>
-        <button type="submit" class="btn btn-primary w-100 mb-3">
-          Registrarse
-        </button>
-        <div class="text-center">
-          <a routerLink="login">¿Ya tienes cuenta? Iniciar sesión</a>
+      </div>
+
+      <div class="mb-3">
+        <label for="password" class="form-label">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          class="form-control"
+          formControlName="password"
+          placeholder="••••••••"
+          [class.is-invalid]="f['password'].touched && f['password'].invalid"
+        />
+        <div *ngIf="f['password'].touched && f['password'].invalid" class="invalid-feedback">
+          <div *ngIf="f['password'].errors?.['required']">La contraseña es obligatoria</div>
+          <div *ngIf="f['password'].errors?.['minlength']">Mínimo 4 caracteres</div>
         </div>
-      </form>
-    </div>
-  </main>
-  
+        <div *ngIf="fieldErrors['password']" class="invalid-feedback">
+          {{ fieldErrors['password'] }}
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="confirm-password" class="form-label">Confirmar contraseña</label>
+        <input
+          id="confirm-password"
+          type="password"
+          class="form-control"
+          formControlName="confirm_password"
+          placeholder="••••••••"
+          [class.is-invalid]="(f['confirm_password'].touched && f['confirm_password'].invalid) || form.errors?.['passwordsMismatch']"
+        />
+        <div *ngIf="form.errors?.['passwordsMismatch'] && f['confirm_password'].touched" class="invalid-feedback">
+          Las contraseñas no coinciden
+        </div>
+        <div *ngIf="fieldErrors['confirm_password']" class="invalid-feedback">
+          {{ fieldErrors['confirm_password'] }}
+        </div>
+      </div>
+
+      <!-- Campo rol oculto: siempre cliente -->
+      <input type="hidden" formControlName="rol" />
+
+      <button type="submit" class="btn btn-primary w-100 mb-3" [disabled]="loading">
+        <span *ngIf="!loading">Registrarse</span>
+        <span *ngIf="loading">Creando cuenta...</span>
+      </button>
+
+      <div *ngIf="feedback" class="alert" [ngClass]="{
+        'alert-success': feedback && feedback.toLowerCase().includes('cread'),
+        'alert-danger': !(feedback && feedback.toLowerCase().includes('cread'))
+      }">
+        {{ feedback }}
+      </div>
+
+      <div class="text-center mt-2">
+        <a routerLink="/login">¿Ya tienes cuenta? Iniciar sesión</a>
+      </div>
+    </form>
+  </div>
+</main>

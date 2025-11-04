@@ -6,7 +6,7 @@ import {
   HttpRequest,
   HttpErrorResponse
 } from '@angular/common/http';
-import { Observable, throwError, from } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
 import { AuthService } from '../services/auth.service';
 import { Router } from '@angular/router';
@@ -20,6 +20,7 @@ export class TokenInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const token = this.auth.getToken();
     let authReq = req;
+
     if (token) {
       authReq = req.clone({
         headers: req.headers.set('Authorization', `Bearer ${token}`)
@@ -29,11 +30,12 @@ export class TokenInterceptor implements HttpInterceptor {
     return next.handle(authReq).pipe(
       catchError((error: HttpErrorResponse) => {
         if (error.status === 401) {
-          // Opcional: intentar refresh token
           const refreshToken = this.auth.getRefreshToken();
+
           if (refreshToken && !this.isRefreshing) {
             this.isRefreshing = true;
-            return from(this.auth.refresh().toPromise()).pipe(
+
+            return this.auth.refresh().pipe(
               switchMap(() => {
                 this.isRefreshing = false;
                 const newToken = this.auth.getToken();
@@ -42,11 +44,11 @@ export class TokenInterceptor implements HttpInterceptor {
                 });
                 return next.handle(retryReq);
               }),
-              catchError(err => {
+              catchError(refreshErr => {
                 this.isRefreshing = false;
                 this.auth.logoutLocal();
                 this.router.navigate(['/login']);
-                return throwError(() => err);
+                return throwError(() => refreshErr);
               })
             );
           } else {

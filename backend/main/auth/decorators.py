@@ -40,3 +40,4 @@ def add_claims_to_access_token(usuario_id):
         'id': usuario.id,
         'email': usuario.email
     }
+
