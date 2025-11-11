@@ -1,38 +1,60 @@
-<main>
-    <!-- Lista de productos en el carrito -->
-    <div class="carrito-item">
-      <img src="/assets/img/platillo1.jpg" alt="Milanesa con papas" />
-      <div class="info">
-        <h5>Milanesa con papas</h5>
-        <p>Cantidad: 2</p>
-        <p>Precio: $2400</p>
+<main class="car-root">
+  <div class="car-container">
+    <h3 class="title">Carrito</h3>
+
+    <div *ngIf="items.length === 0" class="empty">Tu carrito está vacío</div>
+
+    <div *ngFor="let it of items" class="carrito-item">
+      <div class="item-left">
+        <div class="thumb">
+          <img *ngIf="it.imagen" [src]="it.imagen" alt="{{ it.nombre || 'Producto' }}" />
+          <div *ngIf="!it.imagen" class="no-img">No image</div>
+        </div>
+        <div class="meta">
+          <div class="name">{{ it.nombre || ('Producto ' + it.producto_id) }}</div>
+          <div class="muted">Precio unitario: <span class="price">$ {{ it.precio_unitario || 0 }}</span></div>
+        </div>
+      </div>
+
+      <div class="item-right">
+        <div class="qty-controls">
+          <button class="btn-qty" (click)="cambiarCantidad(it, -1)" [disabled]="it.cantidad <= 1">−</button>
+          <div class="qty">{{ it.cantidad }}</div>
+          <button class="btn-qty" (click)="cambiarCantidad(it, +1)">+</button>
+        </div>
+
+        <div class="subtotal">Subtotal: <strong>$ {{ (it.precio_unitario || 0) * it.cantidad }}</strong></div>
+
+        <div class="actions">
+          <button class="btn-remove" (click)="quitarItem(it)" title="Quitar">Quitar</button>
+        </div>
       </div>
     </div>
-  
-    <div class="carrito-item">
-      <img src="/assets/img/platillo2.jpg" alt="Empanadas surtidas" />
-      <div class="info">
-        <h5>Empanadas surtidas</h5>
-        <p>Cantidad: 6</p>
-        <p>Precio: $1700</p>
+
+    <div class="summary-card" *ngIf="items.length > 0">
+      <div class="summary-top">
+        <div class="observ-label">Observaciones</div>
+        <textarea [(ngModel)]="observaciones" placeholder="Escribí aquí alguna indicación o comentario para el pedido..." rows="3"></textarea>
+      </div>
+
+      <div class="summary-bottom">
+        <div class="total-block">
+          <div class="total-label">Total</div>
+          <div class="total-value">$ {{ total }}</div>
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn-outline" (click)="vaciarCarrito()" [disabled]="items.length === 0">Vaciar</button>
+          <button class="btn-primary" (click)="confirmarCompra()" [disabled]="items.length === 0 || enviando">
+            {{ enviando ? 'Procesando...' : 'Confirmar pedido' }}
+          </button>
+        </div>
       </div>
     </div>
-  
-    <div class="carrito-item">
-      <img src="/assets/img/platillo3.jpg" alt="Tarta de verdura" />
-      <div class="info">
-        <h5>Tarta de verdura</h5>
-        <p>Cantidad: 1</p>
-        <p>Precio: $950</p>
-      </div>
+
+    <div class="footer-links">
+      <a class="link" [routerLink]="['/menu']">Seguir comprando</a>
+      <a class="link" [routerLink]="['/calificacion']">Ir a Mis pedidos</a>
     </div>
-  
-    <!-- Total y botón -->
-    <div class="total-box">
-      Total: $5050
-      <div class="text-center">
-        <button class="btn btn-confirmar btn-lg">Confirmar pedido</button>
-      </div>
-    </div>
-  </main>
-  
+  </div>
+</main>

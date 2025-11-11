@@ -1,64 +1,114 @@
-<main>
-    <!-- Calificación Pedido 1 -->
-    <div class="rating-box">
-      <h4>Pedido 1</h4>
-      <form>
-        <div class="stars">
-          <input type="radio" name="rating1" id="p1-star5" value="5" />
-          <label for="p1-star5">★</label>
-          <input type="radio" name="rating1" id="p1-star4" value="4" />
-          <label for="p1-star4">★</label>
-          <input type="radio" name="rating1" id="p1-star3" value="3" />
-          <label for="p1-star3">★</label>
-          <input type="radio" name="rating1" id="p1-star2" value="2" />
-          <label for="p1-star2">★</label>
-          <input type="radio" name="rating1" id="p1-star1" value="1" />
-          <label for="p1-star1">★</label>
-        </div>
-        <div class="mb-3">
-          <label for="comentario1" class="form-label">Comentario</label>
-          <textarea
-            class="form-control"
-            id="comentario1"
-            rows="3"
-            placeholder="Contanos tu experiencia..."
-          ></textarea>
-        </div>
-        <div class="text-center">
-          <button type="submit" class="btn btn-publicar">Publicar</button>
-        </div>
-      </form>
+<!-- frontend/src/app/pages/calificacion/calificacion.component.html -->
+<div class="cal-root">
+  <div class="container">
+    <h3>Mis Pedidos</h3>
+
+    <div *ngIf="cargando" class="loading-center">
+      <div class="spinner-border" role="status"><span class="visually-hidden">Cargando...</span></div>
     </div>
-  
-    <!-- Calificación Pedido 2 -->
-    <div class="rating-box">
-      <h4>Pedido 2</h4>
-      <form>
-        <div class="stars">
-          <input type="radio" name="rating2" id="p2-star5" value="5" />
-          <label for="p2-star5">★</label>
-          <input type="radio" name="rating2" id="p2-star4" value="4" />
-          <label for="p2-star4">★</label>
-          <input type="radio" name="rating2" id="p2-star3" value="3" />
-          <label for="p2-star3">★</label>
-          <input type="radio" name="rating2" id="p2-star2" value="2" />
-          <label for="p2-star2">★</label>
-          <input type="radio" name="rating2" id="p2-star1" value="1" />
-          <label for="p2-star1">★</label>
-        </div>
-        <div class="mb-3">
-          <label for="comentario2" class="form-label">Comentario</label>
-          <textarea
-            class="form-control"
-            id="comentario2"
-            rows="3"
-            placeholder="Contanos tu experiencia..."
-          ></textarea>
-        </div>
-        <div class="text-center">
-          <button type="submit" class="btn btn-publicar">Publicar</button>
-        </div>
-      </form>
+
+    <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+    <div *ngIf="!cargando && pedidos.length === 0" class="alert alert-secondary">
+      No hay pedidos para mostrar
     </div>
-  </main>
-  
+
+    <div class="orders-grid">
+      <div *ngFor="let p of pedidos" class="order-card">
+        <div class="order-head">
+          <div class="left">
+            <div class="order-title">Pedido #{{ p.id }}</div>
+            <div class="muted small">Fecha: {{ p.fecha }}</div>
+            <div *ngIf="p.notas" class="observaciones"><strong>Observaciones:</strong> {{ p.notas }}</div>
+          </div>
+          <div class="right">
+            <div class="muted small">
+              Usuario:
+              {{
+                (p.usuario && (p.usuario.nombre || p.usuario.name))
+                ? (p.usuario.nombre || p.usuario.name)
+                : (p.usuario_id ? p.usuario_id : 'Anónimo')
+              }}
+            </div>
+            <div class="muted small">Items: {{ (p.items && p.items.length) ? p.items.length : 0 }}</div>
+            <div class="total"><strong>Total:</strong> {{ formatCurrency(p.total ?? 0) }}</div>
+          </div>
+        </div>
+
+        <div class="order-items">
+          <div *ngIf="!p.items || p.items.length === 0" class="muted">Sin items</div>
+
+          <div *ngFor="let it of p.items" class="item-row">
+            <div class="item-left">
+              <div class="thumb">{{ it.nombre ? (it.nombre[0] | uppercase) : 'P' }}</div>
+              <div class="info">
+                <div class="name">{{ it.nombre || ('Producto ' + it.producto_id) }}</div>
+                <div class="muted small">Cantidad: {{ it.cantidad }}</div>
+                <div class="muted small">Precio Unidad: {{ formatCurrency(it.precio_unitario ?? 0) }}</div>
+              </div>
+            </div>
+
+            <div class="item-right">
+              <div class="rating-block">
+                <div class="label">Calificación</div>
+
+                <!-- estrellas: usamos clave calculada con keyFor(p.id, it.producto_id) -->
+                <div class="stars" role="radiogroup" aria-label="Calificación producto">
+                  <span
+                    *ngFor="let n of [1,2,3,4,5]; let i = index"
+                    class="star"
+                    [class.filled]="
+                      (valoracionesUI[keyFor(p.id, it.producto_id)] && valoracionesUI[keyFor(p.id, it.producto_id)].hover >= (i + 1))
+                      || (valoracionesUI[keyFor(p.id, it.producto_id)] && valoracionesUI[keyFor(p.id, it.producto_id)].puntuacion >= (i + 1))
+                    "
+                    (mouseenter)="onStarMouseEnter(p.id, it.producto_id, i + 1)"
+                    (mouseleave)="onStarMouseLeave(p.id, it.producto_id)"
+                    (click)="setPuntuacion(p.id, it.producto_id, i + 1)"
+                    (keydown)="onStarKeydown($event, p.id, it.producto_id, i + 1)"
+                    tabindex="0"
+                    role="radio"
+                    [attr.aria-checked]="valoracionesUI[keyFor(p.id, it.producto_id)] && (valoracionesUI[keyFor(p.id, it.producto_id)].puntuacion >= (i + 1))"
+                    [attr.aria-label]="'Calificar con ' + (i + 1) + ' estrellas'"
+                  >
+                    <span class="star-mark">★</span>
+                    <span class="star-value">{{ i + 1 }}</span>
+                  </span>
+                </div>
+
+                <textarea
+                  class="comentario"
+                  rows="3"
+                  placeholder="Contanos tu experiencia..."
+                  [(ngModel)]="valoracionesUI[keyFor(p.id, it.producto_id)].comentario"
+                ></textarea>
+
+                <div class="actions">
+                  <button
+                    class="btn primary"
+                    type="button"
+                    [disabled]="valoracionesUI[keyFor(p.id, it.producto_id)] && valoracionesUI[keyFor(p.id, it.producto_id)].sending"
+                    (click)="publicarValoracion(p.id, it.producto_id)"
+                  >
+                    {{ (valoracionesUI[keyFor(p.id, it.producto_id)] && valoracionesUI[keyFor(p.id, it.producto_id)].sending) ? 'Enviando...' : 'Publicar' }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="pager">
+      <div class="pager-info">Mostrando página {{ page }} de {{ pages }} — Total pedidos: {{ total }}</div>
+      <div class="pager-controls">
+        <button class="page-btn" (click)="paginaAnterior()" [disabled]="page === 1">Anterior</button>
+        <ng-container *ngFor="let n of [].constructor(pages); let i = index">
+          <button class="page-btn" [class.active]="i+1 === page" (click)="irPagina(i+1)">{{ i+1 }}</button>
+        </ng-container>
+        <button class="page-btn" (click)="paginaSiguiente()" [disabled]="page === pages || pages === 0">Siguiente</button>
+      </div>
+    </div>
+  </div>
+</div>

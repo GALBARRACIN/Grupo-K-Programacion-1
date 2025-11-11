@@ -1,44 +1,305 @@
-.search-bar {
-    max-width: 400px;
-    margin: 0 auto 2rem;
+:root {
+  --bg-blue: #ffa621;
+  --accent-brown: #4b2e1e;
+  --accent-brown-dark: #372015;
+  --accent-brown-light: #bd8648;
+  --text-black: #000000;
+  --white: #ffffff;
+  --gray-border: rgba(0, 0, 0, 0.06);
+}
+
+/* CONTENEDOR GENERAL (misma posición/layout) */
+.hp-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-blue);
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text-black);
+}
+
+/* HEADER (marrón sólido como antes) */
+.hp-header {
+  background: var(--accent-brown);
+  color: var(--white);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 3px solid var(--accent-brown-dark);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+  border-radius: 8px;
+}
+
+.hp-title h2 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: var(--white);
+}
+
+.hp-sub {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.95;
+  color: rgba(255,255,255,0.92);
+}
+
+/* BUSCADOR (inputs blancos, mismo comportamiento) */
+.hp-search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.hp-input {
+  padding: 0.6rem 0.75rem;
+  border: 1.25px solid var(--accent-brown-dark);
+  border-radius: 8px;
+  background: var(--white);
+  width: 260px;
+  transition: all 0.18s ease;
+  color: var(--accent-brown-dark);
+  font-size: 0.95rem;
+}
+
+.hp-input:focus {
+  border-color: var(--accent-brown);
+  box-shadow: 0 6px 18px rgba(59,38,31,0.08);
+  outline: none;
+}
+
+/* BOTONES (marrones sólidos, tamaño y posición iguales) */
+.hp-btn {
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  font-weight: 600;
+  border: none;
+  transition: 0.12s ease;
+}
+
+.hp-btn.primary {
+  background: var(--accent-brown);
+  color: var(--white);
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.hp-btn.primary:hover {
+  background: var(--accent-brown-dark);
+}
+
+.hp-btn.ghost {
+  background: var(--white);
+  color: var(--accent-brown-dark);
+  border: 1.25px solid var(--accent-brown);
+}
+.hp-btn.ghost:hover {
+  background: var(--accent-brown);
+  color: var(--white);
+}
+
+.hp-btn.danger {
+  background: #b94a48;
+  color: var(--white);
+}
+.hp-btn.danger:hover {
+  background: #a63a36;
+}
+
+/* CONTENIDO: misma estructura (lista izq 45% - detalle der resto) */
+.hp-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 1rem;
+  gap: 1rem;
+  align-items: start;
+  box-sizing: border-box;
+}
+
+/* LISTA IZQUIERDA (card blanca sólida; posición y tamaño mantienen) */
+.hp-list {
+  width: 45%;
+  background: var(--white); /* blanco sólido */
+  border: 2px solid var(--accent-brown-light);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(59,38,31,0.04);
+  overflow-y: auto;
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+/* DETALLE DERECHA (card blanca sólida; mantiene padding y look) */
+.hp-detail {
+  flex: 1;
+  background: var(--white); /* blanco sólido */
+  border: 2px solid var(--accent-brown-light);
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(59,38,31,0.04);
+  overflow-y: auto;
+  padding: 1.25rem;
+  box-sizing: border-box;
+}
+
+/* TABLA (misma colocación y estilo, mejor contraste) */
+.hp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.hp-table th,
+.hp-table td {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--gray-border);
+}
+
+.hp-table thead {
+  background: var(--accent-brown-light);
+  color: var(--text-black);
+  font-weight: 700;
+}
+
+.hp-table tr:hover {
+  background: rgba(255,166,33,0.06); /* sutil */
+}
+
+.hp-table tr.selected {
+  background: var(--accent-brown);
+  color: var(--white);
+}
+
+/* BADGES (mismos tonos, buena legibilidad sobre blanco) */
+.hp-badge {
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: var(--white);
+}
+
+/* conservar paleta previa para badges */
+.b-p { background: #7c766e; color: var(--accent-brown-dark); }
+.b-prep { background: #ebee59; color: var(--white); }
+.b-ready { background: #30a8d8; color: var(--white); }
+.b-del { background: #1c9c15; color: var(--white); }
+.b-c { background: #b96a5a; color: var(--white); }
+
+/* DETALLE (misma estructura, labels a la izquierda) */
+.hp-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--accent-brown-light);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.muted {
+  color: #767b64;
+  font-size: 0.92rem;
+}
+
+.hp-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--gray-border);
+}
+
+.label {
+  font-weight: 700;
+  color: var(--accent-brown-dark);
+  width: 160px;
+}
+
+.value {
+  color: var(--accent-brown);
+  font-weight: 600;
+}
+
+/* ITEMS (misma separación y legibilidad) */
+.hp-items {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.hp-items li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--gray-border);
+}
+
+/* PAGINACIÓN (misma posición y estilo) */
+.hp-pager {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 1rem;
+}
+
+.hp-page {
+  border: 1px solid var(--accent-brown);
+  background: var(--white);
+  color: var(--accent-brown-dark);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  transition: 0.12s;
+  font-weight: 600;
+}
+
+.hp-page.active,
+.hp-page:hover {
+  background: var(--accent-brown);
+  color: var(--white);
+}
+
+/* PLACEHOLDER (card blanca sólida, misma posición) */
+.hp-card--placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: var(--accent-brown-dark);
+  font-style: italic;
+  background: var(--white); /* blanco sólido */
+  border-radius: 10px;
+  border: 1px solid var(--accent-brown-light);
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+/* SCROLL PERSONALIZADO (misma UX) */
+.hp-list::-webkit-scrollbar,
+.hp-detail::-webkit-scrollbar {
+  width: 8px;
+}
+.hp-list::-webkit-scrollbar-thumb,
+.hp-detail::-webkit-scrollbar-thumb {
+  background: var(--accent-brown-light);
+  border-radius: 6px;
+}
+
+/* RESPONSIVE: misma disposición que antes */
+@media (max-width: 980px) {
+  .hp-content {
+    flex-direction: column;
+    gap: 12px;
+    padding: 0.75rem;
   }
-  
-  .table-responsive {
-    background-color: #fff;
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    padding: 1rem;
+  .hp-list {
+    width: 100%;
+    max-height: 40vh;
   }
-  
-  table {
-    margin: 0;
+  .hp-detail {
+    max-height: calc(60vh);
   }
-  
-  thead th {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    border-top: none;
-  }
-  
-  tbody tr {
-    background-color: #ffffff;
-  }
-  
-  .badge {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    font-size: 0.85rem;
-    padding: 0.4em 0.7em;
-  }
-  
-  .btn-outline-primary {
-    color: var(--btn-bg);
-    border-color: var(--btn-bg);
-  }
-  
-  .btn-outline-primary:hover {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    border-color: var(--btn-bg);
-  }
-  
+}

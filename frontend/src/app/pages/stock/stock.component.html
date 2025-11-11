@@ -1,58 +1,115 @@
-<main>
-    <!-- Buscador de insumos -->
-    <div class="search-bar">
-      <input
-        type="text"
-        class="form-control"
-        placeholder="Buscar insumo por nombre"
-      />
+<!-- frontend/src/app/pages/stock/stock.component.html -->
+<div class="stock-root container">
+  <div class="stock-header d-flex justify-content-between align-items-center mb-3">
+    <h3>Stock de insumos</h3>
+    <div class="d-flex gap-2 align-items-center">
+      <a routerLink="/menu-cliente" class="btn btn-outline-secondary btn-sm">Ir al Menú</a>
+      <button class="btn btn-primary btn-sm" (click)="listar()">Refrescar</button>
     </div>
-  
-    <!-- Tabla de stock -->
-    <div class="table-responsive">
-      <table class="table align-middle mb-0">
-        <thead>
-          <tr>
-            <th scope="col">Insumo</th>
-            <th scope="col">Cantidad</th>
-            <th scope="col">Unidad</th>
-            <th scope="col">Última actualización</th>
-            <th scope="col">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Carne vacuna</td>
-            <td>25</td>
-            <td>Kg</td>
-            <td>2025-09-08</td>
-            <td>
-              <button class="btn btn-primary btn-sm">Editar</button>
-              <button class="btn btn-outline-primary btn-sm">Actualizar</button>
-            </td>
-          </tr>
-          <tr>
-            <td>Harina</td>
-            <td>10</td>
-            <td>Kg</td>
-            <td>2025-09-07</td>
-            <td>
-              <button class="btn btn-primary btn-sm">Editar</button>
-              <button class="btn btn-outline-primary btn-sm">Actualizar</button>
-            </td>
-          </tr>
-          <tr>
-            <td>Huevos</td>
-            <td>60</td>
-            <td>Unidades</td>
-            <td>2025-09-08</td>
-            <td>
-              <button class="btn btn-primary btn-sm">Editar</button>
-              <button class="btn btn-outline-primary btn-sm">Actualizar</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+  </div>
+
+  <div class="filters mb-3">
+    <div class="row g-2">
+      <div class="col-md-5">
+        <input type="text" class="form-control" placeholder="Buscar insumo por nombre" [(ngModel)]="q" (keyup.enter)="aplicarFiltros()" />
+      </div>
+
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="categoria" (change)="aplicarFiltros()">
+          <option value="">Todas las categorías</option>
+          <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+
+      <div class="col-md-2">
+        <input type="number" class="form-control" placeholder="Cant. mínima" [(ngModel)]="minCantidad" (change)="aplicarFiltros()" />
+      </div>
+
+      <div class="col-md-2 d-flex gap-1">
+        <button class="btn btn-outline-secondary w-100" (click)="limpiarFiltros()">Limpiar</button>
+      </div>
     </div>
-  </main>
-  
+  </div>
+
+  <div *ngIf="cargando" class="text-center my-3">Cargando...</div>
+  <div *ngIf="errorMsg" class="alert alert-danger">{{ errorMsg }}</div>
+
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Insumo</th>
+          <th>Categoría</th>
+          <th>Cantidad</th>
+          <th>Unidad</th>
+          <th>Última actualización</th>
+          <th class="text-end">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let it of items">
+          <td>
+            <div *ngIf="editingId !== it.id">{{ it.nombre }}</div>
+            <div *ngIf="editingId === it.id">
+              <input class="form-control" [(ngModel)]="editModel.nombre" />
+            </div>
+          </td>
+
+          <td>
+            <div *ngIf="editingId !== it.id">{{ it.categoria || '-' }}</div>
+            <div *ngIf="editingId === it.id">
+              <select class="form-select" [(ngModel)]="editModel.categoria">
+                <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+              </select>
+            </div>
+          </td>
+
+          <td class="nowrap">
+            <div *ngIf="editingId !== it.id">{{ it.cantidad }}</div>
+            <div *ngIf="editingId === it.id">
+              <input type="number" class="form-control" [(ngModel)]="editModel.cantidad" />
+            </div>
+          </td>
+
+          <td>
+            <div *ngIf="editingId !== it.id">{{ it.unidad || '-' }}</div>
+            <div *ngIf="editingId === it.id">
+              <input class="form-control" [(ngModel)]="editModel.unidad" />
+            </div>
+          </td>
+
+          <td>{{ it.updated_at | date:'short' }}</td>
+
+          <td class="text-end">
+            <div *ngIf="editingId !== it.id" class="d-flex justify-content-end gap-1">
+              <button class="btn btn-sm btn-primary" (click)="iniciarEdicion(it)">Editar</button>
+              <button class="btn btn-sm btn-outline-primary" (click)="ajustarCantidad(it, 1)">+1</button>
+              <button class="btn btn-sm btn-outline-secondary" (click)="ajustarCantidad(it, -1)">-1</button>
+            </div>
+
+            <div *ngIf="editingId === it.id" class="d-flex justify-content-end gap-1">
+              <button class="btn btn-sm btn-success" (click)="guardarEdicion(it)">Guardar</button>
+              <button class="btn btn-sm btn-secondary" (click)="cancelarEdicion()">Cancelar</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav *ngIf="pages > 1" class="mt-3">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="page === 1">
+        <button class="page-link" (click)="irPagina(page - 1)">Anterior</button>
+      </li>
+
+      <li class="page-item" *ngFor="let n of [].constructor(pages); let i = index" [class.active]="i+1 === page">
+        <button class="page-link" (click)="irPagina(i+1)">{{ i+1 }}</button>
+      </li>
+
+      <li class="page-item" [class.disabled]="page === pages">
+        <button class="page-link" (click)="irPagina(page + 1)">Siguiente</button>
+      </li>
+    </ul>
+  </nav>
+</div>

@@ -1,58 +1,364 @@
-.rating-box {
-    background-color: #fff;
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    padding: 2rem;
-    margin-bottom: 2rem;
+/* frontend/src/app/pages/calificacion/calificacion.component.css */
+/* Paleta y variables globales (respetar colores pedidos) */
+:root {
+  --bg-beige: #E9DCC9;
+  --accent-brown: #A1866F;
+  --text-black: #000000;
+  --card-bg: #ffffff;
+  --star-default: #ffffff;     /* color de la marca cuando NO está rellena */
+  --star-filled: #FFD700;      /* color de la marca cuando está rellena (amarillo dorado) */
+  --star-bg: rgba(0,0,0,0.08);  /* fondo suave de cada estrella por defecto */
+  --star-filled-bg: #A1866F;   /* fondo cuando está rellena (tono acento marrón) */
+  --muted: #6b6b6b;
+  --radius: 10px;
+  --max-width: 900px;
+  --dark-brown: #5C4635; /* contorno marrón oscuro */
+}
+
+/* Reset / caja */
+* { box-sizing: border-box; }
+
+/* Layout principal */
+.cal-root {
+  background: var(--bg-beige);
+  min-height: 100vh;
+  padding: 1rem 0;
+  color: var(--text-black);
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--text-black);
+}
+
+/* Título */
+h3 {
+  margin: 0 0 1rem 0;
+  align-self: flex-start;
+  color: var(--text-black);
+}
+
+/* Grid de pedidos (columna centrada) */
+.orders-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+  align-items: center;
+}
+
+/* Tarjeta de pedido: más compacta, borde oscuro, centrada */
+.order-card {
+  width: calc(100% - 2rem);
+  max-width: 720px;
+  background: var(--accent-brown);
+  color: var(--text-black);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+  padding: 0.8rem;
+  border: 2px solid var(--dark-brown);
+}
+
+/* Cabecera de la tarjeta */
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 0.6rem;
+}
+.order-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-black);
+}
+.muted {
+  color: var(--text-black);
+  font-size: 0.92rem;
+}
+/* 'Total' en blanco */
+.total {
+  margin-top: 0.2rem;
+  font-weight: 700;
+  color: #ffffff !important;
+}
+
+/* Observaciones */
+.observaciones {
+  margin-top: 0.3rem;
+  color: var(--text-black);
+  font-size: 0.95rem;
+}
+
+/* Lista de items: cada item sobre fondo blanco para legibilidad */
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+.item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  background: #ffffff; /* texto negro sobre blanco */
+  color: var(--text-black);
+  align-items: flex-start;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+.item-left {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  flex: 1;
+}
+.thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-black);
+  font-weight: 700;
+  background: #f4f4f4;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.name {
+  font-weight: 700;
+  color: var(--text-black);
+  font-size: 0.95rem;
+}
+
+/* derecha del item: calificación y comentario */
+.item-right {
+  width: 340px;
+  max-width: 40%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Bloque de rating centrado y más grande */
+.rating-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Estrellas: fondo distinguido, por defecto la marca es blanca y al puntuar se colorea */
+.stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1.9rem; /* ligero ajuste visual */
+  user-select: none;
+  align-items: center;
+}
+
+/* Cada 'botón' de estrella: fondo compacto (círculo suave) para distinguir del fondo blanco */
+.star {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 160ms ease, color 120ms ease, box-shadow 160ms ease;
+  padding: 0;
+  background: var(--star-bg);        /* fondo por defecto (suave) */
+  border-radius: 10px;               /* esquinas suaves para distinguir */
+  outline: none;
+  color: var(--star-default);        /* marca por defecto blanca */
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+}
+
+/* Mejora de accesibilidad y respuesta visual */
+.star:hover,
+.star:focus {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* La marca visual (estrella) */
+.star .star-mark {
+  font-size: 1.4rem;
+  display: block;
+  line-height: 1;
+}
+
+/* El número de la estrella, pequeño, en color contrastante */
+.star .star-value {
+  font-size: 0.62rem;
+  line-height: 1;
+  color: var(--muted);
+  user-select: none;
+}
+
+/* Estado 'filled': cambia color de fondo y color de la marca */
+.star.filled {
+  background: var(--star-filled-bg);
+  color: var(--star-filled);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+}
+
+/* definimos el color de fondo cuando está rellena (usar tono ligado al acento) */
+:root {
+  --star-filled-bg: #EECFAF; /* tono claro que combina con el acento; visible con marca amarilla */
+}
+
+/* Asegurar que la marca y número hereden el color del contenedor */
+.star .star-mark,
+.star .star-value {
+  color: inherit;
+}
+
+/* Mantener orden LTR explícito (plantilla controla llenado) */
+.stars .star:first-child { order: 1; }
+.stars .star:nth-child(2) { order: 2; }
+.stars .star:nth-child(3) { order: 3; }
+.stars .star:nth-child(4) { order: 4; }
+.stars .star:nth-child(5) { order: 5; }
+
+/* Textarea de comentario: más ancho y claro */
+.comentario {
+  width: 100%;
+  min-height: 84px;
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  padding: 0.6rem;
+  resize: vertical;
+  background: #fff;
+  color: var(--text-black);
+}
+
+/* Acciones: botón publicar y demás */
+.actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.btn {
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+/* Botón primario: fondo marrón acento y texto blanco */
+.btn.primary {
+  background: var(--accent-brown);
+  color: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+.btn.primary:hover {
+  background: #8C6E58;
+  color: #ffffff;
+}
+.btn.secondary {
+  background: transparent;
+  border: 1px solid #ddd;
+  color: var(--text-black);
+}
+
+/* Paginación y pie */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.9rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+.pager-info {
+  color: var(--text-black);
+}
+.pager-controls {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+.page-btn {
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  cursor: pointer;
+  color: var(--text-black);
+}
+.page-btn.active {
+  background: var(--accent-brown);
+  color: #ffffff;
+  border-color: var(--accent-brown);
+}
+
+/* Ajustes responsivos */
+@media (max-width: 900px) {
+  .item-right {
+    width: 260px;
+    max-width: 45%;
   }
-  
-  .rating-box h4 {
-    text-align: center;
-    margin-bottom: 1.5rem;
-    color: #333;
+  .order-card {
+    max-width: 92%;
   }
-  
-  .stars {
-    display: flex;
-    justify-content: center;
-    flex-direction: row-reverse;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+}
+@media (max-width: 640px) {
+  .order-head {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  
-  .stars input[type="radio"] {
-    display: none;
+  .item-row {
+    flex-direction: column;
+    align-items: flex-start;
   }
-  
-  .stars label {
-    font-size: 2rem;
-    color: #ccc;
-    cursor: pointer;
-    transition: color 0.2s;
+  .item-right {
+    width: 100%;
+    max-width: 100%;
+    align-items: stretch;
   }
-  
-  .stars label:hover,
-  .stars label:hover ~ label {
-    color: #FFD700;
+  .order-card {
+    padding: 0.7rem;
   }
-  
-  .stars input:checked ~ label {
-    color: #ccc;
-  }
-  
-  .stars input:checked + label,
-  .stars input:checked + label ~ label {
-    color: #FFD700;
-  }
-  
-  .btn-publicar {
-    background-color: #A1866F;
-    border-color: #A1866F;
-    color: #FFFFFF;
-  }
-  
-  .btn-publicar:hover {
-    background-color: #8C6E58;
-    border-color: #8C6E58;
-  }
-  
+}
+
+/* Utilidades puntuales para forzar texto negro donde librerías externas lo alteren */
+.order-card, .order-card * {
+  color: inherit;
+}
+.item-row, .item-row * {
+  color: var(--text-black) !important;
+}
+
+/* Asegurar el color blanco para el total y el botón publicar (última defensa) */
+.order-card .total,
+.order-card .total * {
+  color: #ffffff !important;
+}
+.order-card .actions .btn.primary,
+.order-card .actions .btn.primary * {
+  color: #ffffff !important;
+}

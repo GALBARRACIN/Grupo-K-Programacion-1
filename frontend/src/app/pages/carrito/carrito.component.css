@@ -1,55 +1,221 @@
+/* frontend/src/app/pages/carrito/carrito.component.css */
+/* usa las variables globales definidas en styles.css (no las re-declaro aquí) */
+
+.car-root {
+  background: var(--bg-beige);
+  min-height: calc(100vh - 2rem);
+  padding: 2rem 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  color: var(--text-black);
+  display: flex;
+  justify-content: center;
+}
+.car-container {
+  width: 100%;
+  max-width: 980px;
+  padding: 1rem;
+}
+
+/* Header */
+.title {
+  margin: 0 0 1rem 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-black);
+}
+
+/* Empty state */
+.empty {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  color: #6b6b6b;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+/* Item card - ahora el "cuadrado" izquierdo usa el marrón y la tarjeta tiene fondo blanco */
 .carrito-item {
-    background-color: #fff;
-    border-radius: 0.5rem;
-    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
-    display: flex;
-    align-items: center;
-    padding: 1rem;
-    margin-bottom: 1rem;
-  }
-  
-  .carrito-item img {
-    width: 80px;
-    height: 80px;
-    object-fit: cover;
-    border-radius: 0.5rem;
-    margin-right: 1rem;
-  }
-  
-  .carrito-item .info {
-    flex: 1;
-  }
-  
-  .carrito-item .info h5 {
-    margin: 0;
-    font-size: 1.1rem;
-  }
-  
-  .carrito-item .info p {
-    margin: 0.25rem 0 0;
-    font-size: 0.95rem;
-  }
-  
-  .total-box {
-    background-color: #fff;
-    border-radius: 0.5rem;
-    box-shadow: 0 1px 6px rgba(0,0,0,0.1);
-    padding: 1rem;
-    text-align: center;
-    font-size: 1.2rem;
-    font-weight: 500;
-    margin-top: 2rem;
-  }
-  
-  .btn-confirmar {
-    background-color: var(--btn-bg);
-    border-color: var(--btn-bg);
-    color: var(--btn-text);
-    margin-top: 1rem;
-  }
-  
-  .btn-confirmar:hover {
-    background-color: var(--btn-hover);
-    border-color: var(--btn-hover);
-  }
-  
+  display: flex;
+  gap: 1rem;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  align-items: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+}
+
+/* Thumbnail cuadrado marrón (coincide con el color del botón) */
+.thumb {
+  width: 96px;
+  height: 96px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--accent-brown); /* marrón del acento */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff; /* texto / inicial visible en blanco */
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Si no hay imagen, mostrar letra/placeholder blanco centrado */
+.no-img {
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+/* Meta texto */
+.meta .name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-black);
+}
+.meta .muted {
+  color: #6b6b6b;
+  font-size: 0.9rem;
+}
+.price { color: var(--accent-brown); font-weight:700; }
+
+/* Right column */
+.item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  min-width: 180px;
+}
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.btn-qty {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(0,0,0,0.06);
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+.btn-qty:active { transform: translateY(1px); }
+.qty { min-width: 32px; text-align:center; font-weight:700; }
+
+.subtotal { color: #6b6b6b; font-size: 0.95rem; }
+
+/* actions inside item */
+.actions { display:flex; gap:0.5rem; }
+.btn-remove {
+  background: transparent;
+  border: 1px solid rgba(0,0,0,0.06);
+  color: var(--text-black);
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Summary card */
+.summary-card {
+  background: var(--accent-brown); /* tarjeta resumen en marrón para destacar */
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  margin-top: 1rem;
+  color: #fff;
+}
+
+/* Observaciones */
+.summary-top .observ-label {
+  font-weight:700;
+  margin-bottom: 0.4rem;
+  color: #fff;
+}
+.summary-top textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.18);
+  padding: 0.6rem;
+  resize: vertical;
+  min-height: 72px;
+  font-size: 0.95rem;
+  color: var(--text-black);
+  background: #fff; /* campo blanco para escribir, contraste con tarjeta marrón */
+}
+
+/* bottom row inside summary
+   Hacemos el panel del total en blanco para diferenciar */
+.summary-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  margin-top: 1rem;
+  flex-wrap:wrap;
+}
+.total-block {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:0.15rem;
+  background: #ffffff; /* bloque total blanco */
+  color: var(--text-black);
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+.total-label { color: #6b6b6b; font-size:0.9rem; }
+.total-value { font-size:1.4rem; font-weight:800; color: var(--accent-brown); }
+
+/* summary actions: botón principal blanco con texto marrón */
+.summary-actions { display:flex; gap:0.6rem; align-items:center; }
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #fff;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-primary {
+  background: #ffffff;           /* botón blanco */
+  color: var(--accent-brown);   /* texto marrón */
+  border: 2px solid rgba(255,255,255,0.12);
+  padding: 0.55rem 0.95rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* footer links */
+.footer-links {
+  margin-top: 1rem;
+  display:flex;
+  gap:1rem;
+  justify-content:center;
+}
+.link {
+  color: var(--text-black);
+  text-decoration: none;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+}
+.link:hover { text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 720px) {
+  .carrito-item { flex-direction: column; align-items: stretch; }
+  .item-right { align-items: flex-start; flex-direction: row; justify-content: space-between; }
+  .summary-bottom { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+}

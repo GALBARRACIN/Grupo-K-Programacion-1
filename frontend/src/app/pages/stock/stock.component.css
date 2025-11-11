@@ -1,37 +1,27 @@
-.search-bar {
-    max-width: 400px;
-    margin: 0 auto 2rem;
-  }
-  
-  .table-responsive {
-    background-color: #fff;
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    padding: 1rem;
-  }
-  
-  table {
-    margin: 0;
-  }
-  
-  thead th {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    border-top: none;
-  }
-  
-  tbody tr {
-    background-color: #ffffff;
-  }
-  
-  .btn-outline-primary {
-    color: var(--btn-bg);
-    border-color: var(--btn-bg);
-  }
-  
-  .btn-outline-primary:hover {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    border-color: var(--btn-bg);
-  }
-  
+/* frontend/src/app/pages/stock/stock.component.css */
+:host { display:block; padding:1rem; font-family:"Segoe UI", Roboto, Arial, sans-serif; color:var(--text-black); }
+.stock-root { max-width:1100px; margin:0 auto; }
+.stock-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem; }
+.filters .form-control, .filters .form-select { height:38px; }
+
+/* tabla */
+.table { background:#fff; border-radius:10px; box-shadow:0 10px 30px rgba(0,0,0,0.04); overflow:hidden; }
+.table thead { background: linear-gradient(180deg, rgba(161,134,111,0.08), rgba(161,134,111,0.03)); }
+.table th, .table td { vertical-align:middle; }
+
+/* acciones */
+.nowrap { white-space:nowrap; }
+.btn-sm { padding:0.25rem 0.45rem; border-radius:8px; }
+
+/* edición inline estilo */
+input.form-control, select.form-select { font-size:0.95rem; }
+
+/* búsqueda */
+.search-bar { margin-bottom:0.5rem; }
+
+/* responsive tweaks */
+@media (max-width:720px) {
+  .table thead { display:none; }
+  .table tr { display:block; margin-bottom:0.6rem; }
+  .table td { display:flex; justify-content:space-between; padding:0.6rem; }
+}

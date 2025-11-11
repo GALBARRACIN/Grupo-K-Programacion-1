@@ -17,22 +17,35 @@ import { DashboardPedidosComponent }   from './pages/dashboard-pedidos/dashboard
 import { GestionUsuariosComponent }    from './pages/gestion-usuarios/gestion-usuarios.component';
 import { LoginComponent }              from './pages/login/login.component';
 
+import { authGuard }                   from './guards/auth.guard';
+
 export const routes: Routes = [
   { path: '',                   redirectTo: 'inicio',           pathMatch: 'full' },
   { path: 'inicio',             component: InicioComponent,         title: 'Rotiseria La Sabrosa – Inicio' },
-  { path: 'clientes',           component: GestionClientesComponent, title: 'Rotiseria La Sabrosa – Clientes' },
-  { path: 'gestion-usuarios',   component: GestionUsuariosComponent, title: 'Rotiseria La Sabrosa – Usuarios' },
-  { path: 'menu',               component: GestionMenuComponent,     title: 'Rotiseria La Sabrosa – Menú' },
-  { path: 'menu-cliente',       component: MenuClienteComponent,     title: 'Rotiseria La Sabrosa – Menú Cliente' },
-  { path: 'promociones',        component: PromocionesComponent,     title: 'Rotiseria La Sabrosa – Promociones' },
-  { path: 'stock',              component: StockComponent,           title: 'Rotiseria La Sabrosa – Stock' },
+
+  // Rutas públicas
+  { path: 'login',              component: LoginComponent,            title: 'Rotiseria La Sabrosa – Iniciar sesión' },
   { path: 'registro',           component: RegistroComponent,        title: 'Rotiseria La Sabrosa – Registro' },
-  { path: 'carrito',            component: CarritoComponent,         title: 'Rotiseria La Sabrosa – Carrito' },
-  { path: 'cargar-pedido',      component: CargarPedidoComponent,    title: 'Rotiseria La Sabrosa – Cargar Pedido' },
-  { path: 'calificacion',       component: CalificacionComponent,    title: 'Rotiseria La Sabrosa – Calificación' },
-  { path: 'historial',          component: HistorialPedidosComponent,title: 'Rotiseria La Sabrosa – Historial' },
-  { path: 'estado-pedido',      component: EstadoPedidoComponent,    title: 'Rotiseria La Sabrosa – Estado del Pedido' },
-  { path: 'dashboard-pedidos',  component: DashboardPedidosComponent, title: 'Rotiseria La Sabrosa – Dashboard Pedidos' },
-  { path: 'login',              component: LoginComponent,            title: 'Rotiseria La Sabrosa – Cerrar sesión' },
+
+  // Promociones requiere autenticación de empleado (employee) - admin también tendrá acceso por guard
+  { path: 'promociones',        component: PromocionesComponent,     title: 'Rotiseria La Sabrosa – Promociones', canActivate: [authGuard], data: { role: 'employee' } },
+
+  // Menu público (no requiere autenticación)
+  { path: 'menu-cliente',       component: MenuClienteComponent,     title: 'Rotiseria La Sabrosa – Menú Cliente' },
+
+  // Rutas que requieren autenticación general (cualquier usuario autenticado)
+  { path: 'carrito',            component: CarritoComponent,         title: 'Rotiseria La Sabrosa – Carrito', canActivate: [authGuard] },
+  { path: 'cargar-pedido',      component: CargarPedidoComponent,    title: 'Rotiseria La Sabrosa – Cargar Pedido', canActivate: [authGuard] },
+  { path: 'historial',          component: HistorialPedidosComponent,title: 'Rotiseria La Sabrosa – Historial', canActivate: [authGuard], data: { role: 'admin' } },
+  { path: 'estado-pedido',      component: EstadoPedidoComponent,    title: 'Rotiseria La Sabrosa – Estado del Pedido', canActivate: [authGuard] }, 
+  { path: 'calificacion',       component: CalificacionComponent,    title: 'Rotiseria La Sabrosa – Calificación', canActivate: [authGuard] },
+
+  // Rutas administrativas y de gestión protegidas por rol
+  { path: 'clientes',           component: GestionClientesComponent, title: 'Rotiseria La Sabrosa – Clientes', canActivate: [authGuard], data: { role: 'employee' } },
+  { path: 'gestion-usuarios',   component: GestionUsuariosComponent, title: 'Rotiseria La Sabrosa – Usuarios', canActivate: [authGuard], data: { role: 'admin' } },
+  { path: 'menu',               component: GestionMenuComponent,     title: 'Rotiseria La Sabrosa – Menú', canActivate: [authGuard], data: { role: 'admin' } },
+  { path: 'stock',              component: StockComponent,           title: 'Rotiseria La Sabrosa – Stock', canActivate: [authGuard], data: { role: 'employee' } },
+  { path: 'dashboard-pedidos',  component: DashboardPedidosComponent, title: 'Rotiseria La Sabrosa – Dashboard Pedidos', canActivate: [authGuard], data: { role: 'employee' } },
+
   { path: '**',                 redirectTo: 'inicio' }
 ];

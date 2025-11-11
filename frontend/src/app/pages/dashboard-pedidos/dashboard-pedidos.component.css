@@ -1,50 +1,131 @@
+:root {
+  --bg-beige: #E9DCC9;
+  --accent-brown: #A1866F;
+  --text-black: #000000;
+
+  /* colores nuevos por función: preparación = amarillo/ámbar, listo = celeste, entregado = verde */
+  --btn-prep-bg: #FFB703;    /* ámbar / amarillo cálido */
+  --btn-prep-text: #2b1f10;
+  --btn-listo-bg: #4FC3F7;   /* celeste suave */
+  --btn-listo-text: #052433;
+  --btn-entregado-bg: #28A745; /* verde */
+  --btn-entregado-text: #ffffff;
+
+  --card-border: rgba(0,0,0,0.06);
+}
+
+/* buscador */
 .search-bar {
-    max-width: 400px;
-    margin: 0 auto 2rem;
-  }
-  
-  .order-list .card {
-    background-color: #fff;
-    border: none;
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    margin-bottom: 1.5rem;
-  }
-  
-  .order-list .card-header {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    font-weight: 500;
-    border-radius: 0.5rem 0.5rem 0 0;
-    padding: 0.75rem 1rem;
-  }
-  
-  .order-list .card-body {
-    padding: 1rem;
-  }
-  
-  .order-list ul {
-    padding-left: 1.2rem;
-    margin: 0;
-  }
-  
-  .order-list li {
-    margin-bottom: 0.5rem;
-    font-size: 0.95rem;
-    color: #333;
-  }
-  
-  .order-list .card-footer {
-    background-color: #fff;
-    border-top: 1px solid #eee;
-    padding: 0.75rem 1rem;
-    font-size: 0.95rem;
-  }
-  
-  .badge {
-    background-color: var(--btn-bg);
-    color: var(--btn-text);
-    font-size: 0.85rem;
-    padding: 0.4em 0.7em;
-  }
-  
+  max-width: 400px;
+  margin: 0 auto 2rem;
+}
+
+/* tarjeta pedido */
+.pedido-card {
+  background-color: #fff;
+  border: 1px solid var(--card-border);
+  border-radius: 0.7rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+/* header usando tono marrón como acento */
+.pedido-card .card-header {
+  background-color: var(--accent-brown);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.7rem 0.7rem 0 0;
+  padding: 0.75rem 1rem;
+}
+
+/* cuerpo */
+.pedido-card .card-body {
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(233,220,201,0.03), rgba(255,255,255,0));
+}
+
+/* lista de items */
+.pedido-card ul {
+  padding-left: 1.2rem;
+  margin: 0 0 0.5rem 0;
+}
+.pedido-card li {
+  margin-bottom: 0.45rem;
+  font-size: 0.95rem;
+  color: var(--text-black);
+}
+
+/* footer centrado con botones */
+.pedido-card .card-footer {
+  background-color: transparent;
+  border-top: 1px solid #f0e9e1;
+  padding: 0.75rem 1rem;
+}
+
+/* Centrar acciones */
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* Botones personalizados (manteniendo estilo general y equilibrio visual) */
+.btn-group .btn {
+  min-width: 110px;
+  border-radius: 0.45rem;
+  font-weight: 700;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  transition: transform .08s ease, box-shadow .08s ease, filter .08s ease;
+  background-color: transparent;
+}
+
+/* hover/active micro-interacción */
+.btn-group .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.10); }
+.btn-group .btn:active { transform: translateY(0); }
+
+/* Preparación: ámbar/amarillo */
+.btn-prep {
+  background-color: var(--btn-prep-bg);
+  color: var(--btn-prep-text);
+  border-color: rgba(0,0,0,0.06);
+}
+.btn-prep:hover { filter: brightness(0.95); }
+
+/* Listo: celeste */
+.btn-listo {
+  background-color: var(--btn-listo-bg);
+  color: var(--btn-listo-text);
+  border-color: rgba(0,0,0,0.06);
+}
+.btn-listo:hover { filter: brightness(0.95); }
+
+/* Entregado: verde */
+.btn-entregado {
+  background-color: var(--btn-entregado-bg);
+  color: var(--btn-entregado-text);
+  border-color: rgba(0,0,0,0.06);
+}
+.btn-entregado:hover { filter: brightness(0.95); }
+
+/* badgets de estado */
+.badge {
+  font-size: 0.85rem;
+  padding: 0.35em 0.7em;
+  border-radius: 0.45rem;
+  font-weight: 600;
+}
+
+/* colores de badge según estado (coherentes con botones) */
+.badge.bg-warning.text-dark { background-color: var(--btn-prep-bg); color: var(--btn-prep-text); } /* preparación */
+.badge.bg-info.text-dark { background-color: var(--btn-listo-bg); color: var(--btn-listo-text); } /* listo */
+.badge.bg-success { background-color: var(--btn-entregado-bg); color: var(--btn-entregado-text); } /* entregado */
+.badge.bg-secondary { background-color: rgba(0,0,0,0.06); color: #333; }
+
+/* responsive */
+@media (max-width: 767px) {
+  .btn-group .btn { min-width: 95px; padding: 0.4rem 0.6rem; font-size: 0.9rem; }
+  .pedido-card .card-header { font-size: 0.95rem; }
+}

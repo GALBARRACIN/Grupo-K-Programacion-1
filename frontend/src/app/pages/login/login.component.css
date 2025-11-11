@@ -1,26 +1,107 @@
-.card {
-    background-color: #ffffff;
-    border: none;
-    border-radius: 0.5rem;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    width: 100%;
-    max-width: 400px;
-  }
-  
-  .divider {
-    width: 50px;
-    border-top: 2px solid #A1866F;
-  }
-  
-  .btn-primary {
-    background-color: #A1866F;
-    border-color: #A1866F;
-    color: #FFFFFF;
-  }
-  
-  .btn-primary:hover {
-    background-color: #8C6E58;
-    border-color: #8C6E58;
-    color: #FFFFFF;
-  }
-  
+:root{
+  --bg-beige: #E9DCC9;
+  --accent-brown: #A1866F;
+  --accent-brown-dark: #8C6E58;
+  --card-white: #ffffff;
+  --btn-default-bg: #ffffff;
+  --btn-default-color: #A1866F;
+}
+
+/* Host and layout */
+:host { display: block; box-sizing: border-box; }
+
+/* Wrapper that centers horizontally and vertically the card */
+main.login-wrapper {
+  min-height: calc(100vh - 120px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background-color: var(--bg-beige);
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Card: explicit white background and centered */
+.card.login-card {
+  background-color: #ffffff; /* cuadro principal blanco explícito */
+  border: 2px solid var(--accent-brown);
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+  width: 100%;
+  max-width: 420px;
+  padding: 1.25rem;
+  box-sizing: border-box;
+  margin: 0;
+  transform: none;
+}
+
+/* Reduce card size/padding on very small screens */
+@media (max-width: 480px) {
+  .card.login-card { padding: 1rem; max-width: 100%; }
+  main.login-wrapper { padding: 1rem; min-height: calc(100vh - 100px); }
+}
+
+/* Title and divider */
+.card.login-card h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: #000;
+  text-align: center;
+}
+
+.divider {
+  width: 56px;
+  border-top: 2px solid var(--accent-brown);
+  margin: 0.5rem auto 1rem auto;
+}
+
+/* Form controls */
+.form-control {
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.12);
+}
+
+/* Button: estilo diferenciado por defecto (fondo blanco, texto y borde marrón) */
+/* Al pasar el cursor o al hacer foco/activar, el botón se vuelve marrón con texto blanco */
+.btn-primary {
+  background-color: var(--btn-default-bg);
+  color: var(--btn-default-color);
+  border-color: var(--accent-brown);
+  box-shadow: none;
+  transition: background-color 120ms ease-in-out, color 120ms ease-in-out, transform 60ms;
+}
+
+/* Hover y focus muestran estado marrón */
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--accent-brown);
+  color: #ffffff;
+  border-color: var(--accent-brown);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(161,134,111,0.12);
+}
+
+/* Active (al tocar) muestra marrón oscuro para sensación de presión */
+.btn-primary:active {
+  background-color: var(--accent-brown-dark);
+  border-color: var(--accent-brown-dark);
+  color: #ffffff;
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08) inset;
+}
+
+/* Accessibility: cuando está deshabilitado */
+.btn-primary[disabled],
+.btn-primary.disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Validation feedback */
+.invalid-feedback { display: block; color: #c0392b; font-size: 0.9rem; }
+
+/* Footer push if present */
+footer { margin-top: auto; }

@@ -1,13 +1,11 @@
-import { Component }    from '@angular/core';
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink }   from '@angular/router';
 
 @Component({
   standalone: true,
   selector: 'app-inicio',
   imports: [
-    CommonModule,
-    RouterLink
+    CommonModule
   ],
   templateUrl: './inicio.component.html',
   styleUrls: ['./inicio.component.css']
